@@ -47,7 +47,7 @@ a{color:inherit}
 .hero{text-align:center;animation:rise .7s ease both}
 .photo{width:112px;height:112px;margin:0 auto;border-radius:50%;padding:3px;background:linear-gradient(140deg,var(--pink),var(--gold) 55%,var(--pink-deep))}
 .photo-inner{width:100%;height:100%;border-radius:50%;background:var(--surface);display:grid;place-items:center;overflow:hidden}
-.photo-inner img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-inner img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.45);transform-origin:50% 12%;display:block}
 .photo-inner .mono{font-family:var(--display);font-size:2.1rem;letter-spacing:.08em;color:var(--pink)}
 h1{font-family:var(--display);font-weight:400;font-size:2.1rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.1;margin:20px 0 6px}
 .role{margin:0 auto;max-width:100%;color:var(--gold);font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;font-weight:600;white-space:nowrap}
@@ -121,7 +121,7 @@ footer{margin-top:52px;text-align:center}
   <header class="hero">
     <!-- PHOTO: to use your photo, replace the <span class="mono">PP</span> line with:
          <img src="/assets/your-photo.jpg" alt="Shantae, founder of The Profit Penthouse" width="112" height="112"> -->
-    <div class="photo"><div class="photo-inner"><span class="mono" aria-hidden="true">PP</span></div></div>
+    <div class="photo"><div class="photo-inner"><img src="/assets/shantae-profile.jpg" alt="Shantae, founder of The Profit Penthouse" width="112" height="112" fetchpriority="high"></div></div>
     <h1>The Profit Penthouse</h1>
     <p class="role">Forex &amp; Futures Trader  |  Founder  |  Trading Educator</p>
     <p class="bio">Heyyy! I'm Shantae. After spending nearly a decade learning and navigating the financial markets, I created The Profit Penthouse to help women develop the knowledge, discipline, and confidence to become independent traders without having to figure everything out alone.</p>
