@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowRight, BookOpen, Brain, CandlestickChart, Compass, Download, HeartHandshake, Layers, PlayCircle, Repeat, ShieldCheck, Shuffle, Users,
+  Brain, CandlestickChart, Compass, Download, HeartHandshake, Layers, PlayCircle, Repeat, ShieldCheck, Shuffle,
 } from 'lucide-react'
 import { Shell } from './components/Shell'
 import { Footer } from './components/Closing'
@@ -9,10 +8,6 @@ import { siteConfig } from './config'
 import { Reveal, Section } from './components/ui'
 import founderPhoto from './assets/shantae.webp'
 
-/** Free Roadmap community on Skool (women-only, requests approved). */
-const ROADMAP_COMMUNITY = 'https://www.skool.com/trading-roadmap-for-busy-women-6128/about'
-/** "Ready to Go All In?" goes to the existing homepage — never checkout, never back to /roadmap. */
-const HOMEPAGE = 'https://theprofitpenthouse.com'
 const MEN_ALTERNATIVE = 'https://cctrendpro.com/ref/theprofitpenthouse'
 
 const pains = [
@@ -53,56 +48,12 @@ const faqs = [
   { q: 'I’m brand new. Is this for me?', a: 'Yes. The roadmap starts at the very beginning and builds one step at a time.' },
 ]
 
-function CtaButton({ label = 'Get My Free Trading Roadmap' }: { label?: string }) {
-  return (
-    <a
-      href="#get-roadmap"
-      className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-rose px-7 py-3.5 text-sm font-extrabold uppercase tracking-[0.08em] text-ink shadow-glow transition duration-300 hover:shadow-glow-lg hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
-    >
-      {label} <ArrowRight size={18} aria-hidden className="shrink-0 transition-transform group-hover:translate-x-1" />
-    </a>
-  )
-}
-
-function NextSteps({ firstName }: { firstName: string }) {
-  const ref = useRef<HTMLHeadingElement>(null)
-  useEffect(() => { ref.current?.focus() }, [])
-  return (
-    <div role="status" aria-live="polite">
-      <h2 ref={ref} tabIndex={-1} className="display-sm text-white outline-none">
-        You’re in{firstName ? `, ${firstName}` : ''}!
-      </h2>
-      <p className="mt-2 text-sm leading-relaxed text-white/70">
-        Check your inbox for your roadmap. If you don’t see it in a few minutes, peek in spam or Promotions.
-      </p>
-      <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-gold">What’s next?</p>
-      <div className="mt-3 space-y-4">
-        <div className="rounded-2xl border border-rose/50 bg-rose/[0.08] p-5">
-          <p className="flex items-center gap-2 font-bold text-white"><Users size={18} className="text-blush" aria-hidden /> Join the Free Roadmap Community</p>
-          <p className="mt-2 text-sm leading-relaxed text-white/70">
-            Come learn with us on Skool while you work through the roadmap. Ask questions, share wins and follow along at your own pace.
-          </p>
-          <a href={ROADMAP_COMMUNITY} target="_blank" rel="noopener" className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-rose px-6 text-sm font-extrabold uppercase tracking-[0.08em] text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
-            Request to Join <ArrowRight size={18} aria-hidden />
-          </a>
-        </div>
-        <div className="rounded-2xl border border-gold/40 bg-gold/[0.06] p-5">
-          <p className="flex items-center gap-2 font-bold text-white"><BookOpen size={18} className="text-gold" aria-hidden /> Ready to Go All In?</p>
-          <p className="mt-2 text-sm leading-relaxed text-white/70">
-            Explore the full Profit Penthouse experience. You’ll just need your Roadmap community spot approved first.
-          </p>
-          <a href={HOMEPAGE} className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-gold/70 px-6 text-sm font-extrabold uppercase tracking-[0.08em] text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
-            Explore The Profit Penthouse <ArrowRight size={18} aria-hidden />
-          </a>
-        </div>
-      </div>
-    </div>
-  )
+function goToConfirmation(name: string) {
+  window.setTimeout(() => window.location.assign(`./roadmap-thanks.html${name ? `?name=${encodeURIComponent(name)}` : ''}`), 400)
 }
 
 /** /roadmap — Instagram landing page for the free roadmap. One conversion: the Kit opt-in. */
 export default function RoadmapPage() {
-  const [done, setDone] = useState<string | null>(null)
   const formId = siteConfig.forms.kitRoadmapFormId || siteConfig.forms.kitFormId
 
   return (
@@ -126,9 +77,7 @@ export default function RoadmapPage() {
             </Reveal>
 
             <div id="get-roadmap" className="glass relative scroll-mt-24 rounded-[2rem] p-6 shadow-glow sm:p-8">
-              {done !== null ? (
-                <NextSteps firstName={done} />
-              ) : (
+              {(
                 <>
                   <h2 className="display-sm text-white">Get your free roadmap</h2>
                   <p className="mt-2 text-sm text-white/60">Enter your first name and email, and it goes straight to your inbox.</p>
@@ -138,7 +87,7 @@ export default function RoadmapPage() {
                       button="Get My Free Trading Roadmap"
                       success="Check your email for your roadmap."
                       location="roadmap_landing"
-                      onSuccess={(name) => setDone(name)}
+                      onSuccess={goToConfirmation}
                     />
                   </div>
                   <p className="mt-5 text-xs leading-relaxed text-white/45">
@@ -187,7 +136,6 @@ export default function RoadmapPage() {
               </Reveal>
             ))}
           </ul>
-          <div className="mt-10 text-center"><CtaButton /></div>
         </Section>
 
         {/* How it works */}
@@ -250,7 +198,9 @@ export default function RoadmapPage() {
           <Reveal className="glass mx-auto max-w-3xl rounded-[2rem] p-8 text-center sm:p-12">
             <h2 id="rm-final" className="display-md text-white">Start with the <span className="foil-text">roadmap.</span></h2>
             <p className="mx-auto mt-4 max-w-xl text-white/70">It’s free, it’s self-paced, and it’s the first step into The Profit Penthouse.</p>
-            <div className="mt-8"><CtaButton /></div>
+            <div className="mx-auto mt-8 max-w-md text-left">
+              <KitForm formId={formId} button="Get My Free Trading Roadmap" success="Check your email for your roadmap." location="roadmap_landing_bottom" onSuccess={goToConfirmation} />
+            </div>
           </Reveal>
           <p className="mx-auto mt-10 max-w-3xl text-center text-xs leading-relaxed text-white/40">
             Education only, not financial advice. Trading forex and futures involves substantial risk of loss and isn’t suitable for everyone. Examples are hypothetical. No results are promised.
