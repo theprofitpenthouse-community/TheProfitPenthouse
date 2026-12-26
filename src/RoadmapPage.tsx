@@ -34,7 +34,7 @@ const includes = [
 const steps = [
   { n: '1', title: 'Get the free roadmap', body: 'Enter your first name and email. The roadmap arrives in your inbox.' },
   { n: '2', title: 'Join the free Roadmap community', body: 'Request to join on Skool. It’s women-only, and each request is reviewed.' },
-  { n: '3', title: 'Learn at your own pace', body: 'Once your request is approved, you’ve completed the first step toward The Profit Penthouse Inner Circle.' },
+  { n: '3', title: 'Learn at your own pace', body: 'Work through the roadmap and lessons on your schedule, with women learning right alongside you.' },
 ]
 
 const faqs = [
@@ -73,23 +73,23 @@ function NextSteps({ firstName }: { firstName: string }) {
         You’re in{firstName ? `, ${firstName}` : ''}!
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-white/70">
-        Your roadmap is on its way. Check your inbox (and your spam or Promotions folder) for an email from The Profit Penthouse.
+        Check your inbox for your roadmap. If you don’t see it in a few minutes, peek in spam or Promotions.
       </p>
-      <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-gold">Choose your next step</p>
+      <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-gold">What’s next?</p>
       <div className="mt-3 space-y-4">
         <div className="rounded-2xl border border-rose/50 bg-rose/[0.08] p-5">
           <p className="flex items-center gap-2 font-bold text-white"><Users size={18} className="text-blush" aria-hidden /> Join the Free Roadmap Community</p>
           <p className="mt-2 text-sm leading-relaxed text-white/70">
-            Request to join our free, women-only community on Skool. Once your request is approved, you’ve completed the required first step for The Profit Penthouse Inner Circle.
+            Come learn with us on Skool while you work through the roadmap. Ask questions, share wins and follow along at your own pace.
           </p>
           <a href={ROADMAP_COMMUNITY} target="_blank" rel="noopener" className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-rose px-6 text-sm font-extrabold uppercase tracking-[0.08em] text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
-            Join the Free Community <ArrowRight size={18} aria-hidden />
+            Request to Join <ArrowRight size={18} aria-hidden />
           </a>
         </div>
         <div className="rounded-2xl border border-gold/40 bg-gold/[0.06] p-5">
           <p className="flex items-center gap-2 font-bold text-white"><BookOpen size={18} className="text-gold" aria-hidden /> Ready to Go All In?</p>
           <p className="mt-2 text-sm leading-relaxed text-white/70">
-            See everything The Profit Penthouse offers. Reminder: an approved membership in the free Roadmap community is required before joining the Inner Circle.
+            Explore the full Profit Penthouse experience. You’ll just need your Roadmap community spot approved first.
           </p>
           <a href={HOMEPAGE} className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-gold/70 px-6 text-sm font-extrabold uppercase tracking-[0.08em] text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
             Explore The Profit Penthouse <ArrowRight size={18} aria-hidden />
@@ -117,9 +117,9 @@ export default function RoadmapPage() {
         {/* Hero + opt-in */}
         <Section id="top" labelledBy="rm-title" className="!pt-10 md:!pt-16">
           <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-            <Reveal>
+            <Reveal className="text-center lg:text-left">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-blush">Free · Women-only · Start here</p>
-              <h1 id="rm-title" className="display-xl mt-4 text-white">Your First Step Into The Profit Penthouse Starts Here.</h1>
+              <h1 id="rm-title" className="display-xl mt-4 text-white">Your First Step Into The Profit Penthouse <span className="foil-text">Starts Here.</span></h1>
               <p className="mt-5 text-lg leading-relaxed text-white/75 [text-wrap:pretty]">
                 Get the free Beginner’s Trading Roadmap and join our women-only learning community. Joining the Roadmap community is the required first step before accessing The Profit Penthouse Inner Circle.
               </p>
@@ -142,7 +142,7 @@ export default function RoadmapPage() {
                     />
                   </div>
                   <p className="mt-5 text-xs leading-relaxed text-white/45">
-                    You’ll get the roadmap plus occasional emails from The Profit Penthouse; unsubscribe anytime. Joining the Roadmap community on Skool is a separate step.
+                    You’ll also get occasional emails from The Profit Penthouse. Unsubscribe anytime.
                   </p>
                 </>
               )}
@@ -153,7 +153,7 @@ export default function RoadmapPage() {
         {/* Pain points */}
         <Section labelledBy="rm-pain" className="!py-16 md:!py-20">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <h2 id="rm-pain" className="display-lg text-white">Sound familiar?</h2>
+            <h2 id="rm-pain" className="display-lg text-white">Sound <span className="foil-text">familiar?</span></h2>
           </Reveal>
           <ul className="mt-10 grid gap-5 md:grid-cols-3">
             {pains.map(({ icon: Icon, title, body }, i) => (
@@ -174,7 +174,7 @@ export default function RoadmapPage() {
         {/* What's included */}
         <Section labelledBy="rm-free" className="!py-16 md:!py-20">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <h2 id="rm-free" className="display-lg text-white">What you get, free</h2>
+            <h2 id="rm-free" className="display-lg text-white">What you get, <span className="foil-text">free</span></h2>
             <p className="mt-4 text-white/65">Free education and a learning community. Not mentorship, and never trade signals.</p>
           </Reveal>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -248,7 +248,7 @@ export default function RoadmapPage() {
         {/* Final CTA */}
         <Section labelledBy="rm-final" className="!pb-20 !pt-6">
           <Reveal className="glass mx-auto max-w-3xl rounded-[2rem] p-8 text-center sm:p-12">
-            <h2 id="rm-final" className="display-md text-white">Start with the roadmap.</h2>
+            <h2 id="rm-final" className="display-md text-white">Start with the <span className="foil-text">roadmap.</span></h2>
             <p className="mx-auto mt-4 max-w-xl text-white/70">It’s free, it’s self-paced, and it’s the first step into The Profit Penthouse.</p>
             <div className="mt-8"><CtaButton /></div>
           </Reveal>
