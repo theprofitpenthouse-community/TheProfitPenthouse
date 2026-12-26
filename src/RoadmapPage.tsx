@@ -121,7 +121,7 @@ export default function RoadmapPage() {
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-blush">Free · Women-only · Start here</p>
               <h1 id="rm-title" className="display-xl mt-4 text-white">Your First Step Into The Profit Penthouse <span className="foil-text">Starts Here.</span></h1>
               <p className="mt-5 text-lg leading-relaxed text-white/75 [text-wrap:pretty]">
-                Get the free Beginner’s Trading Roadmap and join our women-only learning community. Joining the Roadmap community is the required first step before accessing The Profit Penthouse Inner Circle.
+                Get the free Beginner’s Trading Roadmap and join our women-only learning community.
               </p>
             </Reveal>
 
