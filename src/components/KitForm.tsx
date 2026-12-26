@@ -7,7 +7,7 @@ import { track } from '../lib/analytics'
  * Sends each signup straight to your Kit form, so Kit's own form never has to load on the page.
  * formId = the number in your Kit form's HTML embed: action="https://app.kit.com/forms/<formId>/subscriptions"
  */
-export function KitForm({ formId, button, success, location, redirectTo }: { formId: string; button: string; success: string; location: string; redirectTo?: string }) {
+export function KitForm({ formId, button, success, location, redirectTo, onSuccess }: { formId: string; button: string; success: string; location: string; redirectTo?: string; onSuccess?: (firstName: string) => void }) {
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -25,6 +25,7 @@ export function KitForm({ formId, button, success, location, redirectTo }: { for
       await fetch(`https://app.kit.com/forms/${formId}/subscriptions`, { method: 'POST', mode: 'no-cors', body })
       setState('done')
       track('signup_submit', { location })
+      onSuccess?.(String(data.get('first_name') ?? '').trim())
       if (redirectTo) window.setTimeout(() => window.location.assign(redirectTo), 1200)
     } catch {
       setState('error')
