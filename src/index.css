@@ -40,8 +40,8 @@
     @apply bg-ink font-sans text-white antialiased;
     overflow-x: clip;
   }
-  ::selection { background: #c84d87; color: #0b0b0f; }
-  :focus-visible { outline: 2px solid #c84d87; outline-offset: 3px; }
+  ::selection { background: #f3a6c8; color: #0b0b0f; }
+  :focus-visible { outline: 2px solid #f3a6c8; outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
