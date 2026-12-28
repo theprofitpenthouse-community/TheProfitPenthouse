@@ -1,0 +1,10 @@
+.mi-frame{display:block;width:100%;height:460px;border:1px solid var(--border);border-radius:12px;margin:12px 0 6px;background:var(--surface-2)}
+.mi-note{border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin:12px 0}
+.mi-chip{min-height:38px;padding:8px 16px}.mi-chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.mi-tf{display:inline-block;min-width:4.6em;color:var(--gold)}
+.mi-phases{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.mi-sketch{display:block;width:100%;height:76px;margin-bottom:10px;stroke-width:1.4}
+.mi-ol{padding-left:18px;margin:0 0 12px}
+#v-intel [hidden]{display:none}
+#mi-steps .btn{margin-top:8px}
+#v-intel .two>.grid{align-content:start;min-width:0}

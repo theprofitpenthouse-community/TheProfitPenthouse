@@ -1,0 +1,476 @@
+//@version=6
+// The Penthouse Market Intelligence Indicator
+// Rules v0.1 (PROPOSED, awaiting owner approval). See market-intelligence/docs/RULES.md
+// Original code for The Profit Penthouse. Education only: no signals, orders, alerts or webhooks.
+// Everything is calculated inside TradingView from the candles on the user's own chart.
+indicator("The Penthouse Market Intelligence Indicator", shorttitle = "Penthouse MI", overlay = true, max_boxes_count = 60, max_lines_count = 60, max_labels_count = 60, max_bars_back = 500)
+
+// ───────── Inputs ─────────
+string gR = "Rules (v0.1, proposed)"
+int   avgLen   = input.int(14, "Average range length", minval = 5, group = gR)
+float dispMult = input.float(1.5, "Displacement: body at least x average range", minval = 0.5, step = 0.1, group = gR)
+float minRet   = input.float(0.25, "Correction: minimum pullback (share of impulse)", minval = 0.05, maxval = 0.95, step = 0.05, group = gR)
+float eqTol    = input.float(0.10, "Equal highs/lows: within x average range", minval = 0.0, step = 0.05, group = gR)
+
+string gT = "Top-down timeframes"
+string tf1 = input.timeframe("1M", "Context", group = gT)
+string tf2 = input.timeframe("1D", "Direction", group = gT)
+string tf3 = input.timeframe("240", "Structure", group = gT)
+string tf4 = input.timeframe("60", "Structure", group = gT)
+string tf5 = input.timeframe("15", "Entry context", group = gT)
+string tf6 = input.timeframe("5", "Confirmation only", group = gT)
+bool showM = input.bool(true, "Show context row", group = gT)
+bool show5 = input.bool(false, "Show 5M confirmation row", group = gT)
+
+string gS = "Show on chart"
+bool showTable = input.bool(true, "Top-down table", group = gS)
+bool showCases = input.bool(true, "Bullish and bearish cases", group = gS)
+bool showStruct = input.bool(true, "Structure breaks and sweeps", group = gS)
+bool showZones = input.bool(true, "Supply and demand zones", group = gS)
+bool showGaps  = input.bool(true, "Fair value gaps", group = gS)
+bool showEq    = input.bool(true, "Equal highs and lows", group = gS)
+bool showPD    = input.bool(true, "Previous day high and low", group = gS)
+bool showSess  = input.bool(false, "Asia, London and New York ranges", group = gS)
+bool showRange = input.bool(false, "Premium and discount midpoint", group = gS)
+bool pinkBars  = input.bool(true, "Penthouse pink candles", group = gS)
+int  keepN     = input.int(4, "Zones and gaps to keep (each side)", minval = 1, maxval = 8, group = gS)
+string tblPos  = input.string("Top right", "Table position", options = ["Top right", "Bottom right", "Bottom left"], group = gS)
+string tblSize = input.string("Small", "Table text", options = ["Tiny", "Small", "Normal"], group = gS)
+
+color cBull = #e59ab0
+color cBear = #f6cfdb
+color cGold = #c6a66b
+color cBg   = #141416
+color cHead = #1d1d20
+color cText = #ffffff
+color cMute = #aaa5a8
+
+// ───────── Rules engine (one timeframe) ─────────
+// Uses the candle it runs on as if closed. Callers only ever read closed candles.
+// evt:   1 BOS, 2 change of character, 3 first break. Sign = direction.
+// phase: 0 unclear, 1 impulse, 2 correction, 3 continuation developing, 4 continuation confirmed,
+//        5 invalidated, 6 failed continuation. -1 = not enough data.
+f_engine() =>
+    float avgR = ta.sma(high - low, avgLen)[1]
+    bool dispUp = close > open and close - open >= dispMult * avgR
+    bool dispDn = close < open and open - close >= dispMult * avgR
+    bool newH = high[2] > high[4] and high[2] > high[3] and high[2] > high[1] and high[2] > high
+    bool newL = low[2] < low[4] and low[2] < low[3] and low[2] < low[1] and low[2] < low
+
+    var float sH = na
+    var float sL = na
+    var float pH = na
+    var float pL = na
+    var bool hLive = false
+    var bool lLive = false
+    var int trend = 0
+    var float legLo = na
+    var float legHi = na
+    var int fUp = na
+    var int fDn = na
+    var int lastEvt = 0
+    var float lastEvtLv = na
+    var int lastSwp = 0
+    var float lastSwpLv = na
+
+    // Leg origins: lowest low since the latest swing high, highest high since the latest swing low
+    if not na(legLo) and low <= legLo
+        legLo := low
+        fUp := na
+    if not na(legHi) and high >= legHi
+        legHi := high
+        fDn := na
+    if dispUp and na(fUp)
+        fUp := bar_index
+    if dispDn and na(fDn)
+        fDn := bar_index
+
+    // Structure: only a candle CLOSE beyond the latest swing counts
+    bool brkUp = hLive and close > sH
+    bool brkDn = lLive and close < sL and not brkUp
+    int evt = 0
+    float evtLv = na
+    if brkUp
+        evt := trend == 1 ? 1 : trend == -1 ? 2 : 3
+        evtLv := sH
+        trend := 1
+        hLive := false
+    if brkDn
+        evt := trend == -1 ? -1 : trend == 1 ? -2 : -3
+        evtLv := sL
+        trend := -1
+        lLive := false
+    if evt != 0
+        lastEvt := evt
+        lastEvtLv := evtLv
+
+    // Sweep: wick beyond the level, close back inside
+    int swp = 0
+    float swpLv = na
+    if hLive and high > sH and close <= sH
+        swp := 1
+        swpLv := sH
+    if lLive and low < sL and close >= sL
+        swp := -1
+        swpLv := sL
+    if swp != 0
+        lastSwp := swp
+        lastSwpLv := swpLv
+
+    int imp = brkUp and not na(legLo) and not na(fUp) ? 1 : brkDn and not na(legHi) and not na(fDn) ? -1 : 0
+    int impBar = imp == 1 ? fUp : imp == -1 ? fDn : na
+
+    // ICC sequence. Prices are flipped for bearish legs so one set of rules covers both directions.
+    var int phase = 0
+    var int d = 0
+    var float ext = na
+    var float org = na
+    var float cor = na
+    var float brk = na
+    var bool extOk = false
+    float hN = d == -1 ? -low : high
+    float lN = d == -1 ? -high : low
+    float cN = d == -1 ? -close : close
+    bool active = phase != 0 and phase != 5
+    if active
+        bool extSwing = d == 1 ? newH and high[2] == ext : newL and -low[2] == ext
+        bool corSwing = d == 1 ? newL and low[2] == cor : newH and -high[2] == cor
+        if cN < org
+            phase := 5
+        else if phase == 1 or phase == 4
+            if phase == 4 and cN < brk
+                phase := 6
+                cor := na(cor) ? lN : math.min(cor, lN)
+            else
+                if hN > ext
+                    ext := hN
+                    cor := na
+                    extOk := false
+                else
+                    cor := na(cor) ? lN : math.min(cor, lN)
+                if extSwing
+                    extOk := true
+                if extOk and ext - cor >= minRet * (ext - org)
+                    phase := 2
+        else
+            if cN > ext
+                phase := 4
+                org := cor
+                brk := ext
+                ext := hN
+                cor := na
+                extOk := false
+            else
+                if hN > ext
+                    ext := hN
+                if lN < cor
+                    cor := lN
+                    phase := phase == 6 ? 6 : 2
+                else if corSwing
+                    phase := 3
+    if (phase == 0 or phase == 5) and imp != 0
+        phase := 1
+        d := imp
+        org := imp == 1 ? legLo : -legHi
+        ext := imp == 1 ? high : -low
+        cor := na
+        brk := na
+        extOk := false
+
+    // Register swings confirmed by this candle (used from the next candle on)
+    bool eqH = newH and not na(sH) and math.abs(high[2] - sH) <= eqTol * avgR
+    bool eqL = newL and not na(sL) and math.abs(low[2] - sL) <= eqTol * avgR
+    if newH
+        pH := sH
+        sH := high[2]
+        hLive := true
+        legLo := math.min(low, low[1])
+        fUp := dispUp ? bar_index : na
+    if newL
+        pL := sL
+        sL := low[2]
+        lLive := true
+        legHi := math.max(high, high[1])
+        fDn := dispDn ? bar_index : na
+
+    int shape = sH > pH and sL > pL ? 1 : sH < pH and sL < pL ? -1 : 0
+    int bias = trend == shape ? trend : 0
+    int outPhase = na(avgR) or na(pH) or na(pL) ? -1 : phase
+    float up = d == -1 ? -org : ext
+    float dn = d == -1 ? -ext : org
+    float openH = hLive ? sH : na
+    float openL = lLive ? sL : na
+    [bias, outPhase, d, up, dn, lastEvt, lastEvtLv, openH, openL, lastSwp, lastSwpLv, time_close, evt, evtLv, swp, swpLv, imp, impBar, eqH, eqL, avgR]
+
+// Previous CLOSED higher-timeframe candle. Offset + lookahead_on is the non-repainting pattern.
+f_closed() =>
+    [a, b, c, e, f, g, h, i, j, k, l, m, n1, n2, n3, n4, n5, n6, n7, n8, n9] = f_engine()
+    [a[1], b[1], c[1], e[1], f[1], g[1], h[1], i[1], j[1], k[1], l[1], m[1]]
+
+int chartSec = timeframe.in_seconds()
+f_tf(string t) => timeframe.in_seconds(t) < chartSec ? timeframe.period : t
+
+[lB, lP, lD, lU, lN2, lE, lEL, lH, lL, lS, lSL, lT, evtNow, evtNowLv, swpNow, swpNowLv, impNow, impBarNow, eqHNow, eqLNow, avgNow] = f_engine()
+
+[b1, p1, d1, u1, n1, e1, el1, h1, l1, s1, sl1, t1] = request.security(syminfo.tickerid, f_tf(tf1), f_closed(), lookahead = barmerge.lookahead_on)
+[b2, p2, d2, u2, n2, e2, el2, h2, l2, s2, sl2, t2] = request.security(syminfo.tickerid, f_tf(tf2), f_closed(), lookahead = barmerge.lookahead_on)
+[b3, p3, d3, u3, n3, e3, el3, h3, l3, s3, sl3, t3] = request.security(syminfo.tickerid, f_tf(tf3), f_closed(), lookahead = barmerge.lookahead_on)
+[b4, p4, d4, u4, n4, e4, el4, h4, l4, s4, sl4, t4] = request.security(syminfo.tickerid, f_tf(tf4), f_closed(), lookahead = barmerge.lookahead_on)
+[b5, p5, d5, u5, n5, e5, el5, h5, l5, s5, sl5, t5] = request.security(syminfo.tickerid, f_tf(tf5), f_closed(), lookahead = barmerge.lookahead_on)
+[b6, p6, d6, u6, n6, e6, el6, h6, l6, s6, sl6, t6] = request.security(syminfo.tickerid, f_tf(tf6), f_closed(), lookahead = barmerge.lookahead_on)
+[pdH, pdL] = request.security(syminfo.tickerid, "1D", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+
+barcolor(pinkBars ? (close >= open ? cBull : cBear) : na)
+
+// ───────── Chart-timeframe annotations (closed candles only) ─────────
+type Area
+    int dir
+    float top
+    float bot
+    int status
+    box bx
+
+var array<Area> demand = array.new<Area>()
+var array<Area> supply = array.new<Area>()
+var array<Area> gapsUp = array.new<Area>()
+var array<Area> gapsDn = array.new<Area>()
+
+f_trim(array<Area> arr) =>
+    while arr.size() > keepN
+        Area old = arr.shift()
+        box.delete(old.bx)
+    arr.size()
+
+f_new(int dir, float top, float bot, int left, color col, string txt) =>
+    box b = box.new(left, top, bar_index + 5, bot, border_color = color.new(col, 45), bgcolor = color.new(col, 84), text = txt, text_size = size.tiny, text_color = color.new(cMute, 0), text_halign = text.align_right, text_valign = text.align_bottom)
+    Area.new(dir, top, bot, 0, b)
+
+// Zones: Fresh, Tested, removed on a close through the far edge
+f_zones(array<Area> arr, string nm) =>
+    int i = arr.size() - 1
+    while i >= 0
+        Area z = arr.get(i)
+        if z.dir == 1 ? close < z.bot : close > z.top
+            box.delete(z.bx)
+            arr.remove(i)
+        else
+            if z.status == 0 and (z.dir == 1 ? low <= z.top : high >= z.bot)
+                z.status := 1
+                box.set_text(z.bx, nm + " (tested)")
+            box.set_right(z.bx, bar_index + 5)
+        i -= 1
+    arr.size()
+
+// Gaps: Open, Touched, Half filled, Filled (removed), Possible inverse (closed through)
+f_gaps(array<Area> arr) =>
+    int i = arr.size() - 1
+    while i >= 0
+        Area z = arr.get(i)
+        float mid = (z.top + z.bot) / 2
+        float probe = z.dir == 1 ? low : -high
+        float edge = z.dir == 1 ? z.top : -z.bot
+        float half = z.dir == 1 ? mid : -mid
+        float far = z.dir == 1 ? z.bot : -z.top
+        float cls = z.dir == 1 ? close : -close
+        bool gone = false
+        if z.status == 4
+            gone := cls > edge
+        else if cls < far
+            z.status := 4
+            box.set_text(z.bx, "Possible inverse FVG")
+            box.set_border_style(z.bx, line.style_dashed)
+        else if probe <= far
+            gone := true
+        else if probe <= half
+            z.status := 2
+            box.set_text(z.bx, "FVG half filled")
+        else if probe < edge and z.status == 0
+            z.status := 1
+            box.set_text(z.bx, "FVG touched")
+        if gone
+            box.delete(z.bx)
+            arr.remove(i)
+        else
+            box.set_right(z.bx, bar_index + 5)
+        i -= 1
+    arr.size()
+
+// One sweep label per level
+var float lastMarked = 0.0
+
+if barstate.isconfirmed
+    if showZones
+        f_zones(demand, "Demand")
+        f_zones(supply, "Supply")
+        if impNow != 0
+            int start = bar_index - impBarNow + 1
+            int found = -1
+            int stop = math.min(start + 9, bar_index)
+            for k = 0 to 9
+                int o = start + k
+                if o <= stop and o < 480 and found < 0 and (impNow == 1 ? close[o] < open[o] : close[o] > open[o])
+                    found := o
+            if found >= 0
+                Area z = f_new(impNow, high[found], low[found], bar_index - found, impNow == 1 ? cBull : cGold, impNow == 1 ? "Demand (fresh)" : "Supply (fresh)")
+                if impNow == 1
+                    demand.push(z)
+                    f_trim(demand)
+                else
+                    supply.push(z)
+                    f_trim(supply)
+    if showGaps
+        f_gaps(gapsUp)
+        f_gaps(gapsDn)
+        if low > high[2]
+            gapsUp.push(f_new(1, low, high[2], bar_index - 1, cBull, "FVG open"))
+            f_trim(gapsUp)
+        if high < low[2]
+            gapsDn.push(f_new(-1, low[2], high, bar_index - 1, cBear, "FVG open"))
+            f_trim(gapsDn)
+    if showStruct and evtNow != 0
+        string nm = math.abs(evtNow) == 1 ? "BOS" : math.abs(evtNow) == 2 ? "CHoCH" : "First break"
+        label.new(bar_index, evtNowLv, nm, style = evtNow > 0 ? label.style_label_down : label.style_label_up, color = color.new(math.abs(evtNow) == 2 ? cGold : cBull, 15), textcolor = #0b0b0c, size = size.tiny)
+    if showStruct and swpNow != 0 and swpNowLv != lastMarked
+        lastMarked := swpNowLv
+        label.new(bar_index, swpNow == 1 ? high : low, swpNow == 1 ? "BSL swept" : "SSL swept", style = label.style_none, textcolor = cMute, size = size.tiny, yloc = swpNow == 1 ? yloc.abovebar : yloc.belowbar)
+    if showEq and (eqHNow or eqLNow)
+        float lv = eqHNow ? high[2] : low[2]
+        line.new(math.max(bar_index - 12, 0), lv, bar_index + 5, lv, color = cGold, style = line.style_dotted)
+        label.new(bar_index + 5, lv, eqHNow ? "Equal highs" : "Equal lows", style = label.style_none, textcolor = cGold, size = size.tiny)
+
+plot(showPD and timeframe.isintraday ? pdH : na, "Previous day high", color = color.new(cGold, 20), style = plot.style_stepline)
+plot(showPD and timeframe.isintraday ? pdL : na, "Previous day low", color = color.new(cGold, 20), style = plot.style_stepline)
+
+// ───────── Sessions (same hours as the Suite clocks; daylight saving handled by time zone) ─────────
+f_sess(string hrs, string tz) =>
+    bool inS = timeframe.isintraday and not na(time(timeframe.period, hrs, tz))
+    var float hi = na
+    var float lo = na
+    if inS and not inS[1]
+        hi := high
+        lo := low
+    else if inS
+        hi := math.max(hi, high)
+        lo := math.min(lo, low)
+    [hi, lo]
+
+[asH, asL] = f_sess("0900-1800:23456", "Asia/Tokyo")
+[loH, loL] = f_sess("0800-1630:23456", "Europe/London")
+[nyH, nyL] = f_sess("0800-1700:23456", "America/New_York")
+plot(showSess ? asH : na, "Asia high", color = color.new(cBull, 30), style = plot.style_circles)
+plot(showSess ? asL : na, "Asia low", color = color.new(cBull, 30), style = plot.style_circles)
+plot(showSess ? loH : na, "London high", color = color.new(cBear, 30), style = plot.style_circles)
+plot(showSess ? loL : na, "London low", color = color.new(cBear, 30), style = plot.style_circles)
+plot(showSess ? nyH : na, "New York high", color = color.new(cText, 40), style = plot.style_circles)
+plot(showSess ? nyL : na, "New York low", color = color.new(cText, 40), style = plot.style_circles)
+
+// ───────── External range (5 candles each side) ─────────
+float xH = ta.valuewhen(not na(ta.pivothigh(high, 5, 5)), high[5], 0)
+float xL = ta.valuewhen(not na(ta.pivotlow(low, 5, 5)), low[5], 0)
+float eqMid = xH > xL ? (xH + xL) / 2 : na
+plot(showRange ? eqMid : na, "Range midpoint (above = premium, below = discount)", color = color.new(cMute, 20), style = plot.style_circles)
+
+// ───────── Data window values, for checking any candle by hand ─────────
+bool okBar = barstate.isconfirmed
+float dwBias = okBar ? lB : lB[1]
+float dwPhase = okBar ? lP : lP[1]
+plot(dwBias, "Bias (1 bullish, 0 mixed, -1 bearish)", display = display.data_window)
+plot(dwPhase, "ICC phase code", display = display.data_window)
+plot(okBar ? lD : lD[1], "ICC direction", display = display.data_window)
+plot(okBar ? lU : lU[1], "ICC upper level", display = display.data_window)
+plot(okBar ? lN2 : lN2[1], "ICC lower level", display = display.data_window)
+plot(okBar ? evtNow : evtNow[1], "Structure event", display = display.data_window)
+plot(okBar ? swpNow : swpNow[1], "Sweep", display = display.data_window)
+
+// ───────── Top-down table ─────────
+f_phase(int p, int d) =>
+    string side = d == 1 ? "Bullish " : d == -1 ? "Bearish " : ""
+    switch p
+        1 => side + "impulse"
+        2 => side + "correction"
+        3 => side + "continuation: developing"
+        4 => side + "continuation: confirmed"
+        5 => side + "idea invalidated"
+        6 => side + "continuation failed"
+        0 => "Unclear or ranging"
+        => "Not enough data"
+f_bias(int b) => b == 1 ? "Bullish" : b == -1 ? "Bearish" : "Mixed"
+f_evt(int e) => e == 0 ? "None yet" : (math.abs(e) == 1 ? "BOS " : math.abs(e) == 2 ? "CHoCH " : "First break ") + (e > 0 ? "up" : "down")
+f_px(float v) => na(v) ? "n/a" : str.tostring(v, format.mintick)
+f_name(string t) =>
+    int s = timeframe.in_seconds(t)
+    s >= 2419200 ? "Monthly" : s >= 604800 ? "Weekly" : s >= 86400 ? "Daily" : s >= 3600 ? str.tostring(s / 3600) + "H" : str.tostring(s / 60) + "M"
+
+string pos = tblPos == "Top right" ? position.top_right : tblPos == "Bottom right" ? position.bottom_right : position.bottom_left
+string ts = tblSize == "Tiny" ? size.tiny : tblSize == "Small" ? size.small : size.normal
+var table tb = table.new(pos, 6, 12, bgcolor = color.new(cBg, 5), border_width = 1, border_color = color.new(#2a2a2e, 0), frame_width = 1, frame_color = cGold)
+
+f_cell(int c, int r, string s, color col, color bg) =>
+    table.cell(tb, c, r, s, text_color = col, text_size = ts, text_halign = text.align_left, bgcolor = bg)
+    r
+
+// One timeframe row. Same timeframe as the chart: use the latest closed chart candle. Lower than the chart: not available.
+f_row(int r, string t, int b, int p, int d, float u, float n, int e, float el) =>
+    int s = timeframe.in_seconds(t)
+    f_cell(0, r, f_name(t), cGold, cHead)
+    if s < chartSec
+        f_cell(1, r, "Open a " + f_name(t) + " or lower chart", cMute, cBg)
+        for c = 2 to 5
+            f_cell(c, r, "", cMute, cBg)
+    else
+        bool same = s == chartSec
+        int bb = same ? (barstate.isconfirmed ? lB : lB[1]) : b
+        int pp = same ? (barstate.isconfirmed ? lP : lP[1]) : p
+        int dd = same ? (barstate.isconfirmed ? lD : lD[1]) : d
+        float uu = same ? (barstate.isconfirmed ? lU : lU[1]) : u
+        float nn = same ? (barstate.isconfirmed ? lN2 : lN2[1]) : n
+        int ee = same ? (barstate.isconfirmed ? lE : lE[1]) : e
+        float ll = same ? (barstate.isconfirmed ? lEL : lEL[1]) : el
+        bool none = na(pp) or pp < 0
+        bool idle = none or pp == 0 or pp == 5
+        f_cell(1, r, none ? "n/a" : f_bias(bb), none or bb == 0 ? cMute : bb == 1 ? cBull : cBear, cBg)
+        f_cell(2, r, none ? "Not enough data" : f_phase(pp, dd), idle ? cMute : cText, cBg)
+        f_cell(3, r, none ? "n/a" : f_evt(ee) + (ee == 0 ? "" : " " + f_px(ll)), cText, cBg)
+        f_cell(4, r, idle ? "n/a" : (dd == 1 ? "Above " + f_px(uu) : "Below " + f_px(nn)), cText, cBg)
+        f_cell(5, r, idle ? "n/a" : (dd == 1 ? "Below " + f_px(nn) : "Above " + f_px(uu)), cText, cBg)
+    r
+
+f_agree(string t, int b, int daily) => timeframe.in_seconds(t) < chartSec ? "" : f_name(t) + (daily == 0 or b == 0 ? " mixed" : b == daily ? " agrees" : " conflicts") + "  "
+
+if barstate.islast and showTable
+    table.clear(tb, 0, 0, 5, 11)
+    string kind = syminfo.type == "futures" ? (str.endswith(syminfo.ticker, "!") ? "Continuous futures contract" : "Futures contract") : "NOT futures (" + syminfo.type + ")"
+    f_cell(0, 0, syminfo.prefix + ":" + syminfo.ticker + "  " + kind, syminfo.type == "futures" ? cText : cGold, cHead)
+    table.merge_cells(tb, 0, 0, 5, 0)
+    f_cell(0, 1, "TF", cMute, cHead)
+    f_cell(1, 1, "Bias", cMute, cHead)
+    f_cell(2, 1, "ICC phase", cMute, cHead)
+    f_cell(3, 1, "Last break", cMute, cHead)
+    f_cell(4, 1, "Continues on close", cMute, cHead)
+    f_cell(5, 1, "Invalid on close", cMute, cHead)
+    int r = 2
+    if showM
+        f_row(r, tf1, b1, p1, d1, u1, n1, e1, el1)
+        r += 1
+    f_row(r, tf2, b2, p2, d2, u2, n2, e2, el2)
+    f_row(r + 1, tf3, b3, p3, d3, u3, n3, e3, el3)
+    f_row(r + 2, tf4, b4, p4, d4, u4, n4, e4, el4)
+    f_row(r + 3, tf5, b5, p5, d5, u5, n5, e5, el5)
+    r += 4
+    if show5
+        f_row(r, tf6, b6, p6, d6, u6, n6, e6, el6)
+        r += 1
+    int day = chartSec == timeframe.in_seconds(tf2) ? (barstate.isconfirmed ? lB : lB[1]) : b2
+    f_cell(0, r, chartSec > timeframe.in_seconds(tf2) ? "Open a Daily or lower chart to compare timeframes" : "Against " + f_name(tf2) + " (" + f_bias(day) + "):  " + (chartSec == timeframe.in_seconds(tf2) ? "open a lower chart to compare" : f_agree(tf3, chartSec == timeframe.in_seconds(tf3) ? lB : b3, day) + f_agree(tf4, chartSec == timeframe.in_seconds(tf4) ? lB : b4, day) + f_agree(tf5, chartSec == timeframe.in_seconds(tf5) ? lB : b5, day)), cGold, cHead)
+    table.merge_cells(tb, 0, r, 5, r)
+    r += 1
+    if showCases
+        float ch = barstate.isconfirmed ? lH : lH[1]
+        float cl = barstate.isconfirmed ? lL : lL[1]
+        f_cell(0, r, f_name(timeframe.period) + " chart\nBullish case: needs a close above " + (na(ch) ? "the next confirmed swing high" : f_px(ch)) + "\nBearish case: needs a close below " + (na(cl) ? "the next confirmed swing low" : f_px(cl)) + "\nIn between, or when timeframes conflict: wait.", cText, cBg)
+        table.merge_cells(tb, 0, r, 5, r)
+        r += 1
+    int lastClosed = barstate.isconfirmed ? time_close : time_close[1]
+    int age = int((timenow - lastClosed) / 60000)
+    f_cell(0, r, "Closed candles only. Last closed " + str.format_time(lastClosed, "MMM d, h:mm a", "America/Chicago") + " CT" + (age * 60 > 3 * chartSec ? " (market closed or data is old)" : "") + "\nFree CME data is delayed. Rules v0.1. Education only, not a signal.", cMute, cHead)
+    table.merge_cells(tb, 0, r, 5, r)
