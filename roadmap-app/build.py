@@ -10,7 +10,7 @@ PREVIEW = sys.argv[1:2] == ['preview']
 LINKS = {
     'COMMUNITY': 'https://www.skool.com/trading-roadmap-for-busy-women-6128/about',
     'CLASSROOM': 'https://www.skool.com/trading-roadmap-for-busy-women-6128/classroom',
-    'INNER': 'https://www.theprofitpenthouse.com',
+    'INNER': 'https://theprofitpenthouse.com',
     'CCTP': 'https://cctrendpro.com/ref/theprofitpenthouse',
     'YOUTUBE': 'https://youtube.com/playlist?list=PLEnKG8lRvnT4&amp;si=kISBC-LisIyg33ED',
     'TV': 'https://www.tradingview.com/pricing/?share_your_love=TheFXQueen&amp;mobileapp=true',
