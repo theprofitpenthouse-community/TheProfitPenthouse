@@ -2,7 +2,7 @@
   python3 roadmap-app/build.py             -> public/roadmap/access/ (the live app files)
   python3 roadmap-app/build.py preview DIR -> one self-contained preview page in DIR
 Edit app.html, then run this. No packages needed."""
-import base64, pathlib, shutil, sys
+import base64, pathlib, re, shutil, sys
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
 OUT = ROOT / 'public/roadmap/access'
@@ -59,6 +59,7 @@ def render(kind):
     s = (HERE / 'app.html').read_text()
     s = s.replace('<!--HEAD-->', {'access': HEAD, 'signup': SHEAD, 'preview': PHEAD}[kind])
     if kind == 'signup':
+        s = re.sub(r'<span class="inside">.*?</span>', '', s)  # shorter small print on the sign-up page
         s = s.replace('<title>Your Trading Roadmap</title>', '<title>Free Interactive Trading Roadmap | The Profit Penthouse</title>')
     s = s.replace('@@PREVIEW@@', str(kind == 'preview').lower()).replace('@@GATE@@', str(kind != 'access').lower())
     s = s.replace('@@BOOKS@@', ''.join(f'<a href="{u}" target="_blank" rel="noopener"><div><b>{t}</b><p class="sm soft">{d}</p></div><span class="go">See book</span></a>' for t, d, u in BOOKS))
