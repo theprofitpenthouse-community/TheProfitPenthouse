@@ -14,6 +14,7 @@ LINKS = {
     'IG': 'https://instagram.com/theprofitpenthouse',
     'DEMO': 'https://secure.gatesfx.com/links/go/1664',
     'INNER': 'https://theprofitpenthouse.com',
+    'CIRCLE': 'https://www.skool.com/the-profit-penthouse-6394',  # members open it; Skool stops everyone else
     'CCTP': 'https://cctrendpro.com/ref/theprofitpenthouse',
     'YOUTUBE': 'https://youtube.com/playlist?list=PLEnKG8lRvnT4&amp;si=kISBC-LisIyg33ED',
     'TV': 'https://www.tradingview.com/pricing/?share_your_love=TheFXQueen&amp;mobileapp=true',
