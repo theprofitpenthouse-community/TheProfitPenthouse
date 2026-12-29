@@ -1,5 +1,5 @@
 import {
-  Brain, CandlestickChart, Compass, Download, HeartHandshake, Layers, PlayCircle, Repeat, ShieldCheck, Shuffle,
+  BookOpen, CalendarDays, CandlestickChart, CircleHelp, Download, HeartHandshake, Layers, Repeat, ShieldCheck, Shuffle, Smartphone,
 } from 'lucide-react'
 import { Shell } from './components/Shell'
 import { Footer } from './components/Closing'
@@ -7,6 +7,9 @@ import { KitForm } from './components/KitForm'
 import { siteConfig } from './config'
 import { Reveal, Section } from './components/ui'
 import founderPhoto from './assets/shantae.webp'
+import shotHome from './assets/roadmap-home.webp'
+import shotWeek from './assets/roadmap-week.webp'
+import shotLesson from './assets/roadmap-lesson.webp'
 
 const MEN_ALTERNATIVE = 'https://cctrendpro.com/ref/theprofitpenthouse'
 
@@ -17,23 +20,32 @@ const pains = [
 ]
 
 const includes = [
-  { icon: Download, title: 'The Beginner’s Trading Roadmap', body: 'A downloadable guide: forex vs. futures in plain English, risk-first math and a 7-day practice plan.' },
-  { icon: Compass, title: 'Self-paced forex and futures fundamentals', body: 'Learn in order, on your schedule, after work or on the weekend.' },
-  { icon: PlayCircle, title: 'Curated videos and audio', body: 'Hand-picked lessons you can watch or listen to, so you’re not digging through the internet.' },
-  { icon: CandlestickChart, title: 'Market structure and price action', body: 'Read what price is actually doing, step by step.' },
-  { icon: ShieldCheck, title: 'Risk management', body: 'Stops, position size and leverage, before any money is on the line.' },
-  { icon: Brain, title: 'Trading psychology', body: 'Patience, discipline and following your own plan.' },
-  { icon: HeartHandshake, title: 'A women-only learning community', body: 'A supportive space to ask questions and learn alongside other women.' },
+  { icon: CalendarDays, title: 'A study week built around yours', body: 'Tell it how much time you have and which days are free. It plans your lessons, and a missed day just moves to the next one.' },
+  { icon: ShieldCheck, title: 'Risk first, demo always', body: 'You learn to protect your money before you read a single chart, and every exercise is done on a demo account.' },
+  { icon: CandlestickChart, title: '12 short interactive lessons', body: 'From your first candle to market structure and smart money concepts, on charts that show both directions.' },
+  { icon: CircleHelp, title: 'Quick checks and chart practice', body: 'A question and a hands-on task in every lesson, so you know it before you move on.' },
+  { icon: Smartphone, title: 'Made for your phone', body: 'Add it to your home screen on iPhone or Android and open it like an app.' },
+  { icon: BookOpen, title: 'Trading words, A to Z', body: 'Plain-English meanings you can search whenever a word slips.' },
+  { icon: Download, title: 'Bonus ebook', body: 'The Beginner Trading Roadmap PDF, with forex vs. futures in plain English, a 7-day practice plan and worksheets.' },
+  { icon: HeartHandshake, title: 'A women-only learning community', body: 'A free, supportive space to ask questions and learn alongside other women.' },
+]
+
+const shots = [
+  { src: shotWeek, alt: 'My week screen with lessons planned on the days you choose' },
+  { src: shotHome, alt: 'Home screen showing progress through 12 lessons as pink candles' },
+  { src: shotLesson, alt: 'Lesson screen with a pink candlestick chart' },
 ]
 
 const steps = [
-  { n: '1', title: 'Get the free roadmap', body: 'Enter your first name and email. The roadmap arrives in your inbox.' },
-  { n: '2', title: 'Join the free Roadmap community', body: 'Request to join on Skool. It’s women-only, and each request is reviewed.' },
-  { n: '3', title: 'Learn at your own pace', body: 'Work through the roadmap and lessons on your schedule, with women learning right alongside you.' },
+  { n: '1', title: 'Get your free access', body: 'Enter your first name and email. Your access link arrives in your inbox.' },
+  { n: '2', title: 'Build your week', body: 'Open it on your phone, add it to your home screen and choose the days that work for you.' },
+  { n: '3', title: 'Learn alongside other women', body: 'Work through the lessons at your pace, and join the free Roadmap community for support. Each request is reviewed.' },
 ]
 
 const faqs = [
-  { q: 'Is it really free?', a: 'Yes. The roadmap and the Roadmap community are both free. No card is needed.' },
+  { q: 'Is it really free?', a: 'Yes. The interactive Roadmap, the bonus ebook and the Roadmap community are all free. No card is needed.' },
+  { q: 'Do I need to download an app?', a: 'No app store needed. It opens in your phone’s browser, and you can add it to your home screen in a few taps. The steps are inside.' },
+  { q: 'Will my progress be saved?', a: 'Yes, on the phone or computer you use. There’s no account to create, so your progress can be lost if you switch browsers or clear your browser data. A progress code inside lets you back it up or move it.' },
   {
     q: 'Who can join the Roadmap community?',
     a: 'The community is for women only, and every request to join is reviewed and approved. The roadmap and our general education are open to anyone who wants to learn.',
@@ -45,7 +57,7 @@ const faqs = [
     a: 'Yes. An approved membership in the free Roadmap community on Skool is the required first step before joining The Profit Penthouse Inner Circle. Signing up with your email alone doesn’t count. There are no lessons to finish and no waiting period: once your request is approved, you’ve met the requirement.',
   },
   { q: 'Is this mentorship or a signals group?', a: 'No. It’s free education and a learning community. We don’t send trade signals or tell you what to buy or sell.' },
-  { q: 'I’m brand new. Is this for me?', a: 'Yes. The roadmap starts at the very beginning and builds one step at a time.' },
+  { q: 'I’m brand new. Is this for me?', a: 'Yes. It starts at the very beginning and builds one step at a time. If you’ve already started and keep losing, it gives you a path for that too.' },
 ]
 
 function goToConfirmation(name: string) {
@@ -70,22 +82,22 @@ export default function RoadmapPage() {
           <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
             <Reveal className="text-center lg:text-left">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-blush">Free · Women-only · Start here</p>
-              <h1 id="rm-title" className="display-xl mt-4 text-white">Your First Step Into The Profit Penthouse <span className="foil-text">Starts Here.</span></h1>
+              <h1 id="rm-title" className="display-xl mt-4 text-white">Learn to trade around the life <span className="foil-text">you already have.</span></h1>
               <p className="mt-5 text-lg leading-relaxed text-white/75 [text-wrap:pretty]">
-                Get the free Beginner’s Trading Roadmap and join our women-only learning community.
+                Get the free interactive Trading Roadmap: 12 short lessons, a study week built around your schedule, and practice you can do from your phone.
               </p>
             </Reveal>
 
             <div id="get-roadmap" className="glass relative scroll-mt-24 rounded-[2rem] p-6 shadow-glow sm:p-8">
               {(
                 <>
-                  <h2 className="display-sm text-white">Get your free roadmap</h2>
-                  <p className="mt-2 text-sm text-white/60">Enter your first name and email, and it goes straight to your inbox.</p>
+                  <h2 className="display-sm text-white">Get your free access</h2>
+                  <p className="mt-2 text-sm text-white/60">Enter your first name and email, and your Roadmap link goes straight to your inbox.</p>
                   <div className="mt-6">
                     <KitForm
                       formId={formId}
                       button="Get My Free Trading Roadmap"
-                      success="Check your email for your roadmap."
+                      success="Check your email for your Roadmap link."
                       location="roadmap_landing"
                       onSuccess={goToConfirmation}
                     />
@@ -97,6 +109,21 @@ export default function RoadmapPage() {
               )}
             </div>
           </div>
+        </Section>
+
+        {/* A look inside */}
+        <Section labelledBy="rm-look" className="!py-12 md:!py-16">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <h2 id="rm-look" className="display-lg text-white">A look <span className="foil-text">inside</span></h2>
+            <p className="mt-4 text-white/65">Pick your days, see your next step and practice on clear example charts.</p>
+          </Reveal>
+          <ul tabIndex={0} aria-label="Screens from the Roadmap" className="mx-auto mt-10 flex max-w-4xl snap-x snap-mandatory gap-5 overflow-x-auto pb-4 md:justify-center">
+            {shots.map((x) => (
+              <li key={x.alt} className="w-[62vw] max-w-[250px] shrink-0 snap-center overflow-hidden rounded-[2rem] border border-white/15 shadow-glow">
+                <img src={x.src} alt={x.alt} width={520} height={1040} loading="lazy" className="block h-auto w-full" />
+              </li>
+            ))}
+          </ul>
         </Section>
 
         {/* Pain points */}
@@ -159,7 +186,11 @@ export default function RoadmapPage() {
         {/* Creator intro */}
         <Section labelledBy="rm-hi" className="!py-16 md:!py-20">
           <div className="glass grid items-center gap-8 rounded-[2rem] p-6 sm:p-10 md:grid-cols-[260px_1fr]">
-            <img src={founderPhoto} alt="Shantae, founder of The Profit Penthouse" width={900} height={900} loading="lazy" className="mx-auto aspect-square w-48 rounded-3xl object-cover object-[50%_35%] md:w-full" />
+            <div className="relative mx-auto aspect-square w-48 max-w-[15rem] md:w-full">
+              <div className="relative h-full overflow-hidden rounded-full foil-ring foil-ring-2 shadow-gold" style={{ background: 'linear-gradient(to bottom,#1c1519,#0b0b0f)' }}>
+                <img src={founderPhoto} alt="Shantae, founder of The Profit Penthouse" width={900} height={900} loading="lazy" className="h-full w-full rounded-full object-cover object-[50%_35%]" />
+              </div>
+            </div>
             <Reveal>
               <h2 id="rm-hi" className="display-md text-white">Hi, I’m Shantae.</h2>
               <p className="mt-4 leading-relaxed text-white/75">
@@ -185,7 +216,7 @@ export default function RoadmapPage() {
                 <p className="mt-3 leading-relaxed text-white/70">{f.a}</p>
                 {f.men && (
                   <p className="mt-3 text-sm leading-relaxed text-white/60">
-                    Men looking for a trading community may prefer <a href={MEN_ALTERNATIVE} rel="noopener" className="text-blush underline underline-offset-4">CC Trend Pro</a>, a separate third-party service.
+                    Men looking for a trading community may prefer <a href={MEN_ALTERNATIVE} rel="noopener" className="text-blush underline underline-offset-4">CC Trend Pro</a>, a separate third-party service (affiliate link).
                   </p>
                 )}
               </details>
@@ -199,7 +230,7 @@ export default function RoadmapPage() {
             <h2 id="rm-final" className="display-md text-white">Start with the <span className="foil-text">roadmap.</span></h2>
             <p className="mx-auto mt-4 max-w-xl text-white/70">It’s free, it’s self-paced, and it’s the first step into The Profit Penthouse.</p>
             <div className="mx-auto mt-8 max-w-md text-left">
-              <KitForm formId={formId} button="Get My Free Trading Roadmap" success="Check your email for your roadmap." location="roadmap_landing_bottom" onSuccess={goToConfirmation} />
+              <KitForm formId={formId} button="Get My Free Trading Roadmap" success="Check your email for your Roadmap link." location="roadmap_landing_bottom" onSuccess={goToConfirmation} />
             </div>
           </Reveal>
           <p className="mx-auto mt-10 max-w-3xl text-center text-xs leading-relaxed text-white/40">

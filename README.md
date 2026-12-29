@@ -39,6 +39,13 @@ Any button whose link is blank shows a gold **Preview mode** bar and opens a "se
 - Deliver the PDF with ThriveCart's fulfillment (digital delivery / success page), and set any follow-up emails in ThriveCart's autoresponder.
 - To embed a different product later, paste the new values from its embed code into `thrivecart`.
 
+## Interactive Trading Roadmap (`/roadmap/access/`)
+
+- Edit `roadmap-app/app.html`, then run `python3 roadmap-app/build.py`. It writes `public/roadmap/access/`, which `npm run build` copies into `dist/`.
+- `public/roadmap/index.html` forwards `/roadmap/` to the opt-in page. The bonus ebook opens from Google Drive (link in `roadmap-app/build.py`), so that file must stay shared with anyone who has the link.
+- If a font, icon or photo changes, raise the cache number in `roadmap-app/sw.js`.
+- Progress is stored only in the visitor's browser. No accounts, database or paid services.
+
 ## Run locally
 
 ```bash

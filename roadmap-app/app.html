@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Trading Roadmap</title>
+<!--HEAD-->
+<style>
+@font-face{font-family:Manrope;src:url(@@MANROPE@@) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"American Captain";src:url(@@CAPTAIN@@) format("woff2");font-display:swap}
+@font-face{font-family:"Brother Signature";src:url(@@SIGNATURE@@) format("woff2");font-display:swap}
+:root{--bg:#0b0b0f;--card:#141416;--card2:#1d1d20;--line:#2e2e33;--ink:#fff;--soft:#b5afb3;--pink:#e59ab0;--pale:#f6cfdb;--gold:#c6a66b;--dark:#0b0b0c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,.cap{font-family:"American Captain",Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,8vw,50px)}h2{font-size:26px}h3{font-size:17px;margin:0}
+p{margin:0}a{color:var(--pink)}
+.script{font-family:"Brother Signature",cursive;color:var(--gold);font-size:34px;line-height:1.1}
+.soft{color:var(--soft)}.sm{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:700 15px/1.2 Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{border-color:var(--pink)}.btn.pri{background:var(--pink);border-color:var(--pink);color:var(--dark)}.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;padding-top:env(safe-area-inset-top);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:auto;padding:10px max(18px,env(safe-area-inset-right)) 10px max(18px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
+.brand{color:var(--ink);text-decoration:none}.brand b{display:block;font-size:24px}.brand small{display:block;font-size:13px;line-height:1.3;color:var(--gold);margin-top:2px}.brand span{color:var(--pink)}
+nav{display:flex;gap:4px}
+nav a{display:flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:99px;color:var(--soft);font-weight:600;font-size:14px;text-decoration:none}
+nav a[aria-current]{color:var(--pink);background:var(--card2)}
+nav svg{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:1120px;margin:auto;padding:26px 18px 50px}
+main>section{display:grid;gap:16px}
+@media(max-width:760px){
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:0}
+nav a{flex:1 1 auto;flex-direction:column;justify-content:center;gap:2px;font-size:13px;padding:4px 0}nav a[aria-current]{background:none}nav svg{display:block}
+main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}}
+</style>
+<header class="top"><div class="bar">
+<a class="brand" href="#home"><b class="cap">Your Trading <span>Roadmap</span></b><small>Powered by The Profit Penthouse</small></a>
+<nav aria-label="Main">
+<a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="#path" data-t="path"><svg viewBox="0 0 24 24"><path d="M6 4v16M4 8h4v7H4zM12 3v16M10 6h4v8h-4zM18 5v16M16 9h4v8h-4z"/></svg>Lessons</a>
+<a href="#week" data-t="week"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>My week</a>
+<a href="#community" data-t="community"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 14.2c2.8.2 5 2.5 5 5.8"/><circle cx="17" cy="9" r="2.4"/></svg>Community</a>
+<a href="#resources" data-t="resources"><svg viewBox="0 0 24 24"><path d="M7 4h10l4 5-9 11L3 9zM3 9h18"/></svg>Resources</a>
+</nav></div></header>
+<main>
+<style>
+.hero{display:grid;gap:16px}
+.pathchart{padding:16px 14px 10px}
+.pathchart svg{display:block;width:100%;height:auto;max-height:250px}
+.pathchart a{cursor:pointer}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:10px}
+.opt{display:block;width:100%;min-height:48px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;cursor:pointer}
+.opt b{display:block}.opt:hover{border-color:var(--pink)}
+.opt[aria-pressed=true],.chip[aria-pressed=true]{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink);color:var(--pink)}
+.opt[aria-pressed=true] span{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:44px;min-width:46px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:600 15px/1 Manrope,system-ui,sans-serif;cursor:pointer}
+fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:700;padding:0}
+.next{border-color:var(--pink)}
+.two{display:grid;gap:16px}@media(min-width:860px){.two{grid-template-columns:3fr 2fr;align-items:start}.two>*{height:100%}}
+.join{background:var(--pink);color:var(--dark);border:0}.join .btn{background:var(--dark);border-color:var(--dark);color:#fff}
+.stack>*+*{margin-top:12px}
+</style>
+<section id="v-home">
+  <div class="hero">
+    <div class="stack"><h1 id="hi">Learn to trade around the life you already have</h1><p class="soft" id="sub" style="max-width:62ch">Twelve short lessons, in order, on the evenings you actually have free. Market structure and smart money concepts, from A to Z.</p></div>
+    <div class="card pathchart"><div class="row" style="justify-content:space-between"><b class="sm">Your path: 12 lessons, one candle each</b><span class="sm soft" id="count"></span></div><div id="pathsvg"></div></div>
+  </div>
+  <div id="installbox"></div>
+  <div id="nextbox"></div>
+  <div class="card" id="setup">
+    <h2 id="setuph" style="margin-bottom:16px">Where should you start?</h2>
+    <fieldset><legend>Which one sounds like you?</legend><div class="opts" id="q-stage">
+      <button class="opt" data-v="new"><b>I want to learn, but I don't know where to start</b><span class="sm soft">Start with protecting your money, then your first candle</span></button>
+      <button class="opt" data-v="losing"><b>I've started, but I keep losing</b><span class="sm soft">Start with risk, then rebuild your chart reading</span></button></div></fieldset>
+    <fieldset><legend>How long can you give it in one sitting?</legend><div class="chips" id="q-mins"><button class="chip" data-v="10">10 min</button><button class="chip" data-v="20">20 min</button><button class="chip" data-v="30">30 min</button><button class="chip" data-v="60">1 hour</button></div></fieldset>
+    <fieldset><legend>Which days are realistic? Leave the busy ones off.</legend><div class="chips" id="q-days"></div></fieldset>
+    <button class="btn pri" id="build">Build my week</button>
+    <p class="sm soft" style="margin-top:14px"><b>Your progress is saved only on this device and in this browser.</b> Switching browsers or clearing your browser data can erase it. <a href="#app">How to keep it safe</a></p>
+  </div>
+  <div class="card stack"><h2>Your bonus ebook</h2><p class="soft">The Beginner Trading Roadmap PDF covers forex vs. futures in plain English, with a 7-day practice plan and fillable worksheets.</p><a class="btn" href="@@EBOOK@@" target="_blank" rel="noopener">Open the ebook</a></div>
+</section>
+<style>
+.stage{display:grid;gap:0;padding:8px 20px}
+.stage h2{padding:14px 0 10px}
+.les{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:60px}
+.les:hover b{color:var(--pink)}.les div{flex:1}
+.pip{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--soft)}
+.pip.half{border-color:var(--pink);color:var(--pink)}.pip.full{background:var(--pink);border-color:var(--pink);color:var(--dark)}
+.stages{display:grid;gap:16px}@media(min-width:860px){.stages{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+input[type=search]{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:16px Manrope,sans-serif;padding:10px 14px}
+dl{margin:0;display:grid;gap:0 28px}@media(min-width:760px){dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+dl div{display:grid;grid-template-columns:38px minmax(0,1fr);padding:14px 0;border-top:1px solid var(--line)}
+dl .cap{font-size:28px;color:var(--pink);grid-row:span 2}dt{font-weight:700}dd{margin:0;color:var(--soft);font-size:15px}
+</style>
+<section id="v-path" hidden>
+  <div class="stack"><h1>Your lessons</h1><p class="soft" style="max-width:62ch">Each lesson has two parts: learn it, then practice it on a chart. Everything here is practiced on a demo account, with no real money.</p></div>
+  <div class="stages" id="stages"></div>
+  <div class="card"><h2 id="glossary" style="margin-bottom:14px">Trading words, A to Z</h2><label class="sm soft" for="find">Search a word</label><input type="search" id="find" placeholder="Try liquidity or stop"><dl id="gloss" style="margin-top:14px"></dl><p id="none" class="soft" hidden style="padding-top:14px">No match. Ask it in the community and someone will help.</p></div>
+</section>
+<style>
+.lesson{display:grid;gap:16px}@media(min-width:900px){.lesson{grid-template-columns:3fr 2fr;align-items:start}}
+.lesson .body p+p,.lesson .body p+ul{margin-top:12px}.body ul{margin:0;padding-left:20px}.body li+li{margin-top:6px}
+.fig{padding:14px}.fig svg{display:block;width:100%;height:auto}
+.seg{display:inline-flex;background:var(--card2);border-radius:99px;padding:3px;margin-bottom:10px}
+.seg button{border:0;min-height:40px;padding:6px 16px;border-radius:99px;background:none;color:var(--soft);font:600 14px Manrope,sans-serif;cursor:pointer}.seg [aria-pressed=true]{background:var(--pink);color:var(--dark)}
+.opt.yes{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.opt.no{opacity:.55}
+.hb{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 12px;align-items:center;margin-top:12px}
+.hb i{display:block;height:26px;border-radius:6px;background:var(--pink)}.hb span:last-child{grid-column:2;font-size:14px;color:var(--soft)}
+.tf{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}.tf:first-child{border:0}.tf b{color:var(--pink)}
+.side{display:grid;gap:16px}
+</style>
+<section id="v-lesson" hidden></section>
+<style>
+.day{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:start}.day:first-child{border:0}
+.day .cap{font-size:24px;line-height:1}.day .d{color:var(--pink)}.day.off .d{color:var(--soft)}
+.day ol{margin:6px 0 0;padding-left:20px;color:var(--soft);font-size:15px}
+</style>
+<section id="v-week" hidden></section>
+<style>
+.menu{padding:4px 20px}.menu a{display:flex;gap:14px;align-items:center;padding:16px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.menu a:first-child{border:0}.menu a:hover b{color:var(--pink)}
+.menu div{flex:1}.menu .go{color:var(--pink);font-weight:700;font-size:14px;flex:none}
+.me{display:grid;gap:20px;align-items:center}.me img{width:100%;max-width:320px;border-radius:14px;display:block}@media(min-width:700px){.me{grid-template-columns:260px minmax(0,1fr)}}
+</style>
+<section id="v-community" hidden>
+  <div class="card join stack" style="padding:clamp(24px,6vw,48px)"><h1>Don't learn this alone</h1><p style="max-width:58ch">Trading Roadmap for Busy Women is our free, women-only community on Skool. Learn next to women who are fitting this around work and family too.</p><a class="btn" href="@@COMMUNITY@@" target="_blank" rel="noopener">Join the free community</a><p class="sm">Free, no card needed. Opens Skool.</p></div>
+  <div class="two">
+    <div class="card"><h2 style="margin-bottom:6px">What you can do there</h2>
+      <div class="tf"><b>Ask</b><span>Bring the question you'd feel silly asking anywhere else.</span></div>
+      <div class="tf"><b>Share</b><span>Post your practice charts from these lessons.</span></div>
+      <div class="tf"><b>Learn</b><span>Go through beginner forex and futures lessons at your own pace.</span></div>
+      <div class="tf"><b>Connect</b><span>Find someone to keep you accountable on the busy weeks.</span></div></div>
+    <div class="card"><h2 style="margin-bottom:6px">How to join</h2>
+      <div class="tf"><b>Step 1</b><span>Tap the button and request to join on Skool.</span></div>
+      <div class="tf"><b>Step 2</b><span>Wait for approval. Each request is reviewed to keep the space women-only.</span></div>
+      <div class="tf"><b>Step 3</b><span>Say hello and tell us which lesson you're on.</span></div></div>
+  </div>
+  <p class="soft">This is education and support. We don't send trade signals or tell you what to buy or sell.</p>
+  <p class="soft">Our communities are exclusively for women. Men looking for a trading community can visit <a href="@@CCTP@@" target="_blank" rel="noopener">CC Trend Pro</a>, a separate service (affiliate link).</p>
+</section>
+<section id="v-resources" hidden>
+  <div class="stack"><h1>Free resources</h1><p class="soft">Your ebook, videos and community are free. No card needed.</p></div>
+  <div class="card menu">
+    <a href="#community"><div><b>Free Roadmap community</b><p class="sm soft">Women-only on Skool. Ask questions and learn alongside other busy women.</p></div><span class="go">Join free</span></a>
+    <a href="@@EBOOK@@" target="_blank" rel="noopener"><div><b>Beginner Trading Roadmap ebook</b><p class="sm soft">16-page fillable PDF with forex vs. futures, a 7-day plan and worksheets. 2.9 MB.</p></div><span class="go">Open PDF</span></a>
+    <a href="@@YOUTUBE@@" target="_blank" rel="noopener"><div><b>YouTube lessons</b><p class="sm soft">Watch, or listen on your commute.</p></div><span class="go">Watch free</span></a>
+    <a href="#glossary"><div><b>Trading words, A to Z</b><p class="sm soft">Plain-English meanings for the words you'll keep hearing.</p></div><span class="go">Open</span></a>
+    <a href="#app"><div><b>Add this to your home screen</b><p class="sm soft">Install steps for iPhone and Android, and how to keep your progress.</p></div><span class="go">Show me</span></a>
+  </div>
+  <h2 style="margin-top:10px">What I recommend</h2>
+  <div class="card menu">
+    <a href="@@TV@@" target="_blank" rel="noopener"><div><b>TradingView</b><p class="sm soft">Where you'll do the chart practice in these lessons. The free plan is all you need.</p></div><span class="go">Open</span></a>
+    @@BOOKS@@
+  </div>
+  <p class="sm soft">TradingView, the book links and CC Trend Pro are affiliate links. I may earn a commission if you buy or sign up, at no extra cost to you. The ebook also has partner links, marked inside.</p>
+  <div class="card me"><img src="@@PHOTO@@" alt="Shantae, founder of The Profit Penthouse"><div class="stack"><h2>Hi, I'm Shantae</h2><p>I'm a trader who has spent about ten years learning the forex and futures markets, and I work a 9–5 too. I know how overwhelming the beginning can be, so I built this to give you an order to follow and a pace you can keep.</p><p class="script">Peace &amp; Profits, Shantae</p></div></div>
+</section>
+<style>
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}.steps li:first-child{border:0}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--pink);color:var(--dark);display:grid;place-items:center;font-weight:700;font-size:14px}
+.code{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:600 16px Manrope,sans-serif;padding:10px 14px}
+</style>
+<section id="v-app" hidden>
+  <div class="stack"><h1>Put it on your phone</h1><p class="soft" id="appsub" style="max-width:62ch">It opens full screen like an app, and your lessons still load without a signal. Do this before you build your week, so your progress starts in the right place.</p></div>
+  <div class="card stack" id="inapp" hidden><h2>Open it in your browser first</h2><p>You're inside another app's browser, and that usually can't add this to your home screen. Tap the menu on this screen (three dots or the share icon), then choose <b>Open in Safari</b> on iPhone or <b>Open in Chrome</b> on Android.</p><button class="btn" id="copylink">Copy the link instead</button></div>
+  <div class="card stack" id="oneTap" hidden><h2>Ready to install</h2><p>Your browser can do this in one tap.</p><button class="btn pri" id="install">Add to my home screen</button></div>
+  <div class="two" id="guides">
+    <div class="card" id="g-ios"><h2 style="margin-bottom:8px">On iPhone</h2><ol class="steps"><li><span>Open this page in <b>Safari</b>.</span></li><li><span>Tap the <b>Share</b> icon, the square with an arrow pointing up. If you don't see it, tap the three dots first.</span></li><li><span>Scroll down and tap <b>Add to Home Screen</b>.</span></li><li><span>If you see <b>Open as Web App</b>, leave it on. Tap <b>Add</b>.</span></li><li><span>Open <b>Roadmap</b> from your home screen from now on.</span></li></ol></div>
+    <div class="card" id="g-and"><h2 style="margin-bottom:8px">On Android</h2><ol class="steps"><li><span>Open this page in <b>Chrome</b>.</span></li><li><span>Tap the <b>three dots</b> at the top right.</span></li><li><span>Tap <b>Add to Home screen</b> or <b>Install app</b>.</span></li><li><span>Tap <b>Install</b> to confirm.</span></li><li><span>Open <b>Roadmap</b> from your home screen from now on.</span></li></ol></div>
+  </div>
+  <div class="card stack"><h2>Keep your progress</h2><p><b>Your progress is saved only on this device and in this browser.</b> It can be lost if you switch browsers, use a different phone or clear your browser data. On iPhone, the home screen app may also start fresh.</p>
+    <p class="soft">Moving? Copy your progress code here, then paste it in the new place. Save it in your notes as a backup too.</p>
+    <label class="sm soft" for="mycode" style="display:block">Your progress code</label><input class="code" id="mycode" readonly>
+    <button class="btn" id="copycode">Copy my code</button>
+    <label class="sm soft" for="paste" style="display:block">Paste a code</label><input class="code" id="paste" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Starts with RM1">
+    <button class="btn pri" id="restore">Restore my progress</button><p role="status" id="codemsg"></p></div>
+</section>
+<section id="v-complete" hidden>
+  <div class="stack"><h1 id="doneh">You finished your Roadmap</h1><p class="soft" id="donesub" style="max-width:62ch"></p></div>
+  <div class="card"><h2 style="margin-bottom:6px">What you've practiced</h2>
+    <div class="tf"><b>Risk</b><span>Setting your maximum loss before you look for a trade.</span></div>
+    <div class="tf"><b>Structure</b><span>Reading trend, breaks of structure and changes of character.</span></div>
+    <div class="tf"><b>Zones</b><span>Marking supply, demand, liquidity and fair value gaps.</span></div>
+    <div class="tf"><b>Process</b><span>Following one checklist on demo and journaling what happened.</span></div></div>
+  <div class="card stack"><h2>First, join the free community</h2><p class="soft">Trading Roadmap for Busy Women is where you keep practicing with other women. It's also the required first step for the Inner Circle: once your request is approved, you've met it.</p><a class="btn" href="@@COMMUNITY@@" target="_blank" rel="noopener">Join the free community</a></div>
+  <div class="card join stack" style="padding:clamp(24px,6vw,44px)"><h2 style="font-size:34px">Ready for more? Meet the Inner Circle</h2><p style="max-width:60ch">The Profit Penthouse Inner Circle is the next step for women who want deeper trading education, accountability and support as they keep building their skills.</p><a class="btn" href="@@INNER@@" target="_blank" rel="noopener">Explore the Inner Circle</a><p class="sm">Women only. Paid membership. Education and support, not trade signals, and no results are promised.</p></div>
+  <div class="card stack"><h2>Not ready yet?</h2><p class="soft">Stay on demo and go again. Repeat any lesson, or work through the 7-day practice plan in your bonus ebook.</p><div class="row"><a class="btn" href="#path">Review my lessons</a><a class="btn" href="@@EBOOK@@" target="_blank" rel="noopener">Open the ebook</a></div></div>
+</section>
+<p class="script" style="text-align:center;margin-top:40px">Peace &amp; Profits</p>
+<p class="sm soft" style="border-top:1px solid var(--gold);padding-top:16px;margin-top:14px">For education only, not financial advice. Trading forex and futures involves substantial risk of loss and isn't suitable for everyone. Charts and numbers are hypothetical examples, not signals, and no results are promised. Your plan and progress are saved only in this browser. © The Profit Penthouse</p>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// charts: c = closes (each opens at the previous close); w = wick overrides {i:[high,low]}; n = labels [i,'h'|'l',bullText,bearText]; v = levels; z = zones
+const CH={
+swing:{s:10,c:[12,14.5,17,15,13,11,13,15.5,16.5],w:{2:[18.4,14.2],5:[13.3,9.4]},n:[[2,'h','Swing high'],[5,'l','Swing low']],one:1},
+trend:{s:10,c:[13,16,14,12.5,16,19.5,17.5,15.5,19,23,21.5],w:{},n:[[1,'h','High','Low'],[3,'l','Higher low','Lower high'],[5,'h','Higher high','Lower low'],[7,'l','Higher low','Lower high'],[9,'h','Higher high','Lower low']]},
+bos:{s:10,c:[13,17,15,13,15,16.5,15.3,17.4,21,22.5],w:{1:[18.2,12.6],5:[19.1,14.6]},v:[[18.2,1,9,'Swing high','Swing low']],n:[[5,'h','Wick only','Wick only'],[9,'h','Close beyond = break','Close beyond = break']]},
+choch:{s:24,c:[21,18,20,21.5,18,15,17,18.5,16,13.5,16,20.6,21.8],w:{7:[19.3,16.6]},v:[[19.3,7,12,'','']],n:[[3,'h','Lower high','Higher low'],[5,'l','Lower low','Higher high'],[7,'h','Lower high','Higher low'],[9,'l','Lower low','Higher high'],[12,'h','Change of character','Change of character']]},
+zone:{s:18,c:[16.5,15.5,14.8,18.5,21.5,23.5,22,20,17.5,15.8,18,20.5],w:{2:[16,14],9:[17.9,15]},z:[[14,16,2,11,'Demand zone','Supply zone']],n:[[5,'h','Strong move away','Strong move away'],[9,'l','Price returns','Price returns',14]]},
+sweep:{s:18,c:[16,14,16,17.5,16,14.6,15.2,17.6,20],w:{1:[16.4,13.4],6:[15.7,11.8]},v:[[13.4,1,8,'Sell-side liquidity','Buy-side liquidity']],n:[[6,'l','Sweep, then closes back','Sweep, then closes back']]},
+fvg:{s:12,c:[12.5,11.8,12.6,17.5,19,18.6,17.3,16.2,18.5,21],w:{2:[13.1,11.3],4:[19.5,16.6],7:[17.8,15.7]},z:[[13.1,16.6,3,9,'Fair value gap','Fair value gap']],n:[[2,'l','Candle 1','Candle 1'],[4,'h','Candle 3','Candle 3']]},
+all:{s:22,c:[19.5,17,18.8,19.6,18,17,17.4,16.9,19.4,21.6,22.2,20.6,18.6,17.3,19.5,22.5],w:{1:[19.8,16.2],3:[20.3,18.4],5:[18.3,16.6],6:[17.8,14.4],7:[17.6,16.4]},v:[[16.2,1,6,'',''],[20.3,3,9,'','']],z:[[16.4,17.6,7,15,'','']],n:[[6,'l','1 Sweep','1 Sweep'],[10,'h','2 Change of character','2 Change of character'],[13,'l','3 Return to zone','3 Return to zone',16.4]]}
+};
+const T='font-family="Manrope,sans-serif" font-weight="600"';
+function chart(k,bear){
+ const d=CH[k],m=bear?-1:1,W=470,H=360,step=W/(d.c.length+1.2);
+ let o=d.s;const cs=d.c.map((c,i)=>{const w=d.w[i]||[Math.max(o,c)+.6,Math.min(o,c)-.6],r={o:o*m,c:c*m,h:m>0?w[0]:-w[1],l:m>0?w[1]:-w[0]};o=c;return r});
+ const hi=Math.max(...cs.map(x=>x.h)),lo=Math.min(...cs.map(x=>x.l)),y=v=>52+(hi-v)/(hi-lo)*(H-104),x=i=>(i+1.1)*step;let g='';
+ for(const [a,b,f,t,u,dn] of d.z||[]){const p=y(Math.max(a*m,b*m)),q=y(Math.min(a*m,b*m));g+=`<rect x="${x(f)-step*.4}" y="${p}" width="${x(t)-x(f)+step*.9}" height="${q-p}" fill="#c6a66b" opacity=".24"/>`+`<text x="${x(f+1.6)}" y="${(p+q)/2+7}" fill="#ecd9ae" font-size="20" ${T}>${bear?dn:u}</text>`}
+ for(const [v,f,t,u,dn] of d.v||[])g+=`<path d="M${x(f)} ${y(v*m)}H${x(t)+step*.5}" stroke="#c6a66b" stroke-width="2.5" stroke-dasharray="8 6"/>`+(u?`<text x="${x(f)+step*.5}" y="${y(v*m)+(k=='bos'?(bear?-10:-10):bear?-10:26)*(k=='bos'&&bear?-2.4:1)}" fill="#ecd9ae" font-size="20" ${T}>${bear?dn:u}</text>`:'');
+ cs.forEach((c,i)=>{const col=c.c>=c.o?'#e59ab0':'#fbe6ed',a=y(Math.max(c.o,c.c)),b=y(Math.min(c.o,c.c));g+=`<path d="M${x(i)} ${y(c.h)}V${y(c.l)}" stroke="${col}" stroke-width="2.5"/><rect x="${x(i)-step*.31}" y="${a}" width="${step*.62}" height="${Math.max(3,b-a)}" rx="2" fill="${col}"/>`});
+ for(const [i,s,u,dn,pr] of d.n){const up=(s=='h')!=!!bear,t=bear?dn:u,w=t.length*5.6,px=Math.min(W-w-4,Math.max(w+4,x(i)));g+=`<text x="${px}" y="${up?y(pr?pr*m:cs[i].h)-13:y(pr?pr*m:cs[i].l)+28}" text-anchor="middle" fill="#fff" font-size="20" ${T} stroke="#141416" stroke-width="6" paint-order="stroke">${t}</text>`}
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Example ${bear?'bearish':'bullish'} chart">${g}</svg>`}
+const CANDLE=`<svg viewBox="0 0 640 400" role="img" aria-label="Parts of a bullish and a bearish candle"><g stroke-width="4"><path d="M190 40V360" stroke="#e59ab0"/><rect x="150" y="110" width="80" height="180" rx="4" fill="#e59ab0"/><path d="M450 40V360" stroke="#fbe6ed"/><rect x="410" y="110" width="80" height="180" rx="4" fill="#fbe6ed"/></g><g fill="#fff" font-size="21" ${T}><text x="138" y="118" text-anchor="end">Close</text><text x="138" y="294" text-anchor="end">Open</text><text x="502" y="118">Open</text><text x="502" y="294">Close</text><text x="206" y="56">High</text><text x="206" y="358">Low</text><text x="466" y="56">High</text><text x="466" y="358">Low</text><g fill="#0b0b0c" text-anchor="middle"><text x="190" y="207">Bullish</text><text x="450" y="207">Bearish</text></g></g></svg>`;
+const TF=[['Monthly','What is the big picture direction?'],['Daily','Is price trending or ranging right now?'],['4-hour','Which zones and swings matter this week?'],['1-hour','Is price moving toward or away from them?'],['15-minute','Is there a confirmed setup in line with the bias?']].map(r=>`<div class="tf"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+const LOSS=[1,2,5,10].map(r=>{const k=Math.pow(1-r/100,10);return `<div class="hb"><span>Risk ${r}%</span><i style="width:${(k*100).toFixed(1)}%"></i><span>${Math.round(k*100)}% of the account left. Needs a ${Math.round((1/k-1)*100)}% gain to recover.</span></div>`}).join('');
+const L=[
+{t:'Risk before reward',g:0,sum:'Why small losses keep you in the game',b:`<p>Decide what you can lose <b>before</b> you decide what to trade. Many beginners practice with 1% or less per trade. The chart shows an account after ten losses in a row.</p><p><b>The math:</b> size = dollars at risk ÷ dollars lost per contract if your stop is hit. On a $2,000 practice account, 1% is $20. A 10-point stop on MNQ is $20 per contract ($2 a point), so the size is 1 contract.</p><p>If the math says less than one contract, skip the trade. Fees and slippage can make the real loss larger.</p>`,html:LOSS,do:'Write down your maximum risk per demo trade and per day in dollars. Put it where you can see it when you practice.',q:['Your stop needs to be twice as wide as usual. What happens to your size?',['It stays the same','It is cut in half','It doubles'],1,'Wider stop, smaller size. The dollars at risk stay the same.']},
+{t:'Demo first, then journal',g:0,sum:'Turn screen time into proof you can trust',b:`<p>Every exercise in this Roadmap is for a <b>demo account</b>: real charts, pretend money. A mistake costs you a lesson instead of a loss. Demo fills don't include real slippage or real nerves, so treat your results as practice, not proof.</p><p>Strategy hopping keeps you a beginner. Once you've finished the lessons, pick <b>one market, one session and one setup</b>, and take a set number of demo trades, such as 20, before you judge it.</p><p>After each one, write down four things: why you entered, whether you followed the checklist, the result, and how you felt.</p><p>Judge yourself on rules followed, not dollars. If you only trade after work, the Asian session is worth learning. It opens in the evening in US time zones.</p>`,html:'<h2 style="margin:4px 0">Set up your demo</h2>'+[['Account','Create a free TradingView account. No card needed.'],['Chart','Search EURUSD, or MES1! for a micro S&amp;P 500 chart.'],['Timeframe','Choose 1 hour and keep it clean, with no indicators.'],['Demo','Open the Trading Panel and pick Paper Trading.'],['Save','Save the layout so it opens the same way every time.']].map(x=>`<div class="tf"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')+'<h2 style="margin:18px 0 4px">Journal every trade</h2>'+['Why I entered','Did I follow my checklist?','Result compared with planned risk','How I felt before and after'].map((s,i)=>`<div class="tf"><b>Line ${i+1}</b><span>${s}</span></div>`).join(''),do:'Set up paper trading, then start your journal in a notebook or phone note with those four lines. Log today as a "no trade" day. That counts.',q:['You followed every rule and still lost. How do you score the day?',['A bad day, so change the strategy','A good day, you followed the plan'],1,'One result tells you very little. Following your rules is the skill.']},
+{t:'Read a candle',g:1,sum:'What one candle tells you about buyers and sellers',b:`<p>Each candle records one slice of time: where price <b>opened</b>, how <b>high</b> and <b>low</b> it went, and where it <b>closed</b>. The thick part is the body. The thin lines are wicks.</p><p>On these charts, medium pink closed higher than it opened (bullish) and pale pink closed lower (bearish). A long wick means price went there and got pushed back.</p>`,svg:CANDLE,do:'Open any chart on the 1-hour timeframe. Pick five candles and say out loud who won each one: buyers or sellers.',q:['A candle has a long wick on top and closes near its low. What happened?',['Buyers held control the whole time','Price pushed up, then sellers pushed it back down','Nothing useful'],1,'The wick shows where price went. The close shows who won.']},
+{t:'Swing highs and lows',g:1,sum:'The turning points every other concept is built on',b:`<p>Use the <b>2-left, 2-right rule</b>. A swing high is a candle whose high is above the highs of the two candles before it and the two after it. A swing low is the mirror image.</p><p>You can only confirm a swing two candles later, so never mark one while the candles to its right are still forming.</p>`,c:'swing',do:'On a 1-hour or 4-hour chart, mark the last three swing highs and the last three swing lows.',q:['When can you confirm a swing high?',['As soon as price turns down','After two candles to its right have closed','When the next candle opens'],1,'The 2-right half of the rule needs two closed candles.']},
+{t:'Trend or range',g:1,sum:'Know the direction before you look for anything else',b:`<p><b>Uptrend:</b> higher highs and higher lows. <b>Downtrend:</b> lower highs and lower lows.</p><p>If you can't see either pattern, price is ranging, and your job is to wait. Not trading is a decision too.</p>`,c:'trend',do:'Look at three different markets on the daily chart. Label each one uptrend, downtrend or range.',q:['Price makes a higher high, then a lower low. What is it?',['An uptrend','A downtrend','Unclear, so wait'],2,'Neither pattern is intact, so there is no trend to follow yet.']},
+{t:'Break of structure',g:2,sum:'How the market confirms a trend is continuing',b:`<p>A break of structure (BOS) is a candle that <b>closes</b> beyond the latest swing <b>in the direction of the trend</b>. It says the trend is still going.</p><p>Wicks don't count. If price pokes through and closes back inside, structure hasn't broken.</p>`,c:'bos',do:'Find one break of structure up and one down. Check that the candle closed beyond the swing.',q:['In an uptrend, a candle wicks above the last swing high but closes below it. Is that a break?',['Yes, price went above it','No, it needs a close beyond the swing'],1,'Only the close confirms it. That wick may be a liquidity sweep instead.']},
+{t:'Change of character',g:2,sum:'The first warning that a trend may be turning',b:`<p>A change of character is the first candle that <b>closes</b> beyond the latest swing <b>against</b> the trend. In a downtrend, that's a close above the last lower high. In an uptrend, it's a close below the last higher low.</p><p>It's an early warning, not a guarantee. You'll see it shortened to CHoCH on some charts.</p>`,c:'choch',do:'Find a trend that ended. Mark the candle that gave the first change of character.',q:['What is the difference between a break of structure and a change of character?',['Break follows the trend, change of character goes against it','They mean the same thing','One is for forex, one is for futures'],0,'Same rule about closes, opposite direction relative to the trend.']},
+{t:'Top-down analysis',g:2,sum:'Start wide, then zoom in, so small moves stop fooling you',b:`<p>Set your direction on the big charts and look for setups on the small ones. If the 15-minute chart disagrees with the daily, the daily has more weight.</p><p>This fits a busy week well. Do the full review on <b>Sunday</b>, write down your bias, and keep it until major structure breaks. Weeknights are then a quick check, not a fresh start.</p>`,html:TF,do:'Do one top-down review on a single market. Finish the sentence: "My bias is ___ because ___."',q:['The 15-minute chart is dropping, but daily structure is still bullish. What do you do first?',['Change your weekly bias','Keep the bias and wait for the smaller chart to line up'],1,'The bias stays until major structure breaks.']},
+{t:'Supply and demand zones',g:3,sum:'Mark the areas where big moves began',b:`<p>Find the strong move first. Then mark the <b>last opposite-color candle before it</b>, wick to wick.</p><ul><li><b>Demand:</b> the last bearish candle before a strong rally.</li><li><b>Supply:</b> the last bullish candle before a strong drop.</li></ul><p>A fresh zone is one price hasn't come back to yet. Those tend to matter most, and any zone can still fail.</p>`,c:'zone',do:'Mark one fresh demand zone and one fresh supply zone on the 4-hour chart, wick to wick.',q:['Where do you draw a demand zone?',['On the first bullish candle of the rally','Wick to wick on the last bearish candle before the rally','Through the middle of the rally'],1,'The last opposite-color candle marks where the move started.']},
+{t:'Liquidity and sweeps',g:3,sum:'Why price takes your stop, then goes your way',b:`<p>Stop orders gather above swing highs (<b>buy-side liquidity</b>) and below swing lows (<b>sell-side liquidity</b>).</p><p>A <b>sweep</b> is when price pokes through the high or the low and closes back inside. If you keep getting stopped out right before the move, your stop may be sitting where everyone else's is.</p>`,c:'sweep',do:'Find one sweep of a swing high and one sweep of a swing low. Note what price did over the next five candles.',q:['Price dips below a swing low and closes back above it. What is that?',['A break of structure','A sweep of sell-side liquidity','A sweep of buy-side liquidity'],1,'Sell-side liquidity rests below the lows.']},
+{t:'Fair value gaps',g:3,sum:'Spot where price moved too fast',b:`<p>A fair value gap is a three-candle pattern. The middle candle moves so hard that candle 1's wick and candle 3's wick don't overlap. The space between them is the gap.</p><p>Price often comes back into part of that gap, though not always. An <b>inverse</b> gap is one price closes through, then respects from the other side.</p>`,c:'fvg',do:'Find one bullish gap and one bearish gap. Did price return to either of them?',q:['When does a bullish fair value gap exist?',["Candle 3's low is above candle 1's high",'Candle 2 is bigger than candle 1','Three bullish candles print in a row'],0,"The gap is the space between candle 1's high and candle 3's low."]},
+{t:'Put it all together',g:4,sum:'One repeatable checklist, whether price is rising or falling',b:`<p>With your bias set from the bigger charts, look for this order:</p><ul><li><b>Sweep:</b> price takes the lows (or the highs) and closes back.</li><li><b>Change of character:</b> a candle closes beyond the last swing.</li><li><b>Return:</b> price comes back to the zone or gap that started the move.</li></ul><p>Your stop belongs beyond the sweep, where the idea is proven wrong. If a step is missing, there's no trade. It's a checklist for practice, not a signal.</p>`,c:'all',do:'Scroll back through one market and find three examples on past price. Include at least one that failed, and write down why.',q:['You see the sweep, but no candle has closed beyond the last swing. What now?',['Enter early so you do not miss it','Wait, the setup is not confirmed'],1,'Skipping a step is how a plan turns into a guess.']}
+];
+const G=['Protect your money first','Read the chart','Read the structure','Smart money concepts','Put it all together'];
+const Z=[['Ask','The price you pay to buy. The bid is what you get when you sell.'],['Break of structure','A candle closes beyond the last swing, in the direction of the trend.'],['Change of character','The first close beyond the last swing against the trend. An early warning.'],['Demand zone','Where buyers overpowered sellers before a strong rally.'],['Entry','The price where you get into a trade.'],['Fair value gap','Space left when a move is so fast that candles 1 and 3 don\'t overlap.'],['Gold','A popular market. XAU/USD in forex, GC or MGC in futures.'],['Higher high','A swing high above the last one. Part of an uptrend.'],['Imbalance','Price moving quickly one way because one side is in control.'],['Journal','Your written record of every trade and why you took it.'],['Key level','A price area the market has reacted to before.'],['Liquidity','Orders resting in the market, often stops above highs and below lows.'],['Market structure','The pattern of swing highs and lows that shows direction.'],['News event','A scheduled report that can move price fast. Check the calendar first.'],['Order block','The last opposite candle before a strong move that breaks structure.'],['Pip','A small unit of price movement in forex. Futures use ticks and points.'],['Quantity','How many lots or contracts you trade. Risk decides it, not confidence.'],['Risk-to-reward','What you could lose compared with what you\'re aiming for. 1:2 risks $1 to aim for $2.'],['Stop loss','An order to exit if you\'re wrong. In fast markets the fill can be worse than your price.'],['Trend','The overall direction: up, down or sideways.'],['Uptrend','Higher highs and higher lows.'],['Volatility','How far and how fast price is moving.'],['Wick','The thin line on a candle. It shows where price went but didn\'t stay.'],['XAU/USD','The forex symbol for gold priced in US dollars.'],['Your plan','Your rules for what, when and how much you trade, written before you trade.'],['Zone','An area on the chart, not one exact price.']];
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],KEY='tpp-trading-roadmap-v2',PREVIEW=@@PREVIEW@@;
+let S={stage:null,mins:null,days:[],built:false,learn:{},prac:{},last:null};
+try{const now=localStorage.getItem(KEY),old=!now&&localStorage.getItem('tpp-roadmap-suite-v1');Object.assign(S,JSON.parse(now||old||'{}'));
+ if(old)for(const k of ['learn','prac']){const m={};for(const i in S[k])m[(+i+2)%12]=1;S[k]=m}}catch(e){}
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/.test(UA),INAPP=/FBAN|FBAV|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|Pinterest|LinkedInApp|GSA\/|; wv\)/.test(UA),APP=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let prompt1=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt1=e;route&&location.hash=='#app'&&appView()});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const iso=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const full=i=>S.learn[i]&&S.prac[i],order=()=>S.stage=='losing'?[0,1,3,4,5,6,7,8,9,10,11,2]:L.map((_,i)=>i),ndone=()=>L.filter((_,i)=>full(i)).length;
+function sessions(){const r=[];for(const i of order()){const p=[];if(!S.learn[i])p.push('learn');if(!S.prac[i])p.push('prac');if(!p.length)continue;if(S.mins==10)p.forEach(x=>r.push({i,p:[x]}));else r.push({i,p})}return r}
+function pathSvg(){const pts=[2,10,6,16,11,22,17,28,23,34,29,40,36],W=480,H=230,st=W/12,y=v=>196-v*4.1,nx=(sessions()[0]||{}).i;let g='';
+ L.forEach((l,i)=>{const a=y(pts[i]),b=y(pts[i+1]),x=st*(i+.5),f=full(i),h=S.learn[i]||S.prac[i],now=S.built&&nx===i,t=Math.min(a,b);
+ g+=`<a href="#lesson-${i+1}" aria-label="Lesson ${i+1}: ${esc(l.t)}${f?', done':''}"><title>${esc(l.t)}</title><rect x="${x-st/2}" y="0" width="${st}" height="${H}" fill="transparent"/><path d="M${x} ${t-12}V${Math.max(a,b)+12}" stroke="${f||h||now?'#e59ab0':'#5a5458'}" stroke-width="3"/><rect x="${x-12}" y="${t}" width="24" height="${Math.abs(a-b)}" rx="3" fill="${f?'#e59ab0':h?'#8a5e6b':'#1d1d20'}" stroke="${f||h||now?'#e59ab0':'#5a5458'}" stroke-width="2.5"/><text x="${x}" y="224" text-anchor="middle" fill="${now?'#c6a66b':'#b5afb3'}" font-size="21" ${T}>${i+1}</text>${now?`<circle cx="${x}" cy="${t-26}" r="6" fill="#c6a66b"/>`:''}</a>`});
+ return `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`}
+const span=()=>S.mins==60?'1 hour':S.mins+' minutes',what=s=>s.p.length==2?'Learn and practice':s.p[0]=='learn'?'Learn it':'Practice it';
+function home(){
+ const h=new Date().getHours(),n=ndone(),nx=sessions()[0];
+ $('#hi').textContent=S.built?'Good '+(h<12?'morning':h<17?'afternoon':'evening'):'Learn to trade around the life you already have';
+ $('#sub').textContent=S.built?(nx?'Your next step is ready. One sitting is enough for today.':'You finished all 12 lessons. Keep practicing and keep the journal going.'):'Twelve short lessons, in order, on the evenings you actually have free. Market structure and smart money concepts, from A to Z.';
+ $('#count').textContent=n+' of 12 done';$('#pathsvg').innerHTML=pathSvg();
+ $('#nextbox').innerHTML=!S.built?'':nx?`<div class="card next stack"><p class="sm soft">Next up, lesson ${nx.i+1}. ${what(nx)}, ${span()}.</p><h2>${L[nx.i].t}</h2><p>${L[nx.i].sum}.${nx.i==0?(S.stage=='losing'?' You start here because fixing risk comes before finding better entries. Practice on demo while you rebuild.':' You start here because protecting your money comes before reading a single chart.'):''}</p><div class="row"><a class="btn pri" href="#lesson-${nx.i+1}">Start this lesson</a><a class="btn" href="#week">See my week</a></div></div>`:`<div class="card next stack"><h2>All 12 done</h2><p>That took real commitment. See what comes next.</p><a class="btn pri" href="#complete">See my next step</a></div>`;
+ $('#installbox').innerHTML=!APP&&(IOS||AND)&&!S.skip?`<div class="card next stack"><h2>First, put it on your phone</h2><p>${INAPP?'Open this in Safari or Chrome, then add it to your home screen.':'Add it to your home screen before you build your week.'} It works like an app, and your progress starts in the right place.</p><div class="row"><a class="btn pri" href="#app">Show me how</a><button class="btn" data-skip="1">Not now</button></div></div>`:'';
+ $('#setuph').textContent=S.built?'Change my plan':'Where should you start?';$('#build').textContent=S.built?'Update my week':'Build my week';
+ press()}
+function press(){document.querySelectorAll('#q-stage button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==S.stage));document.querySelectorAll('#q-mins button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==S.mins));document.querySelectorAll('#q-days button').forEach(b=>b.setAttribute('aria-pressed',S.days.includes(+b.dataset.v)));$('#build').disabled=!(S.stage&&S.mins&&S.days.length)}
+$('#q-days').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button class="chip" data-v="${d}">${DN[d]}</button>`).join('');
+const pick=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fn(b.dataset.v);save();S.built?home():press()});
+pick('#q-stage',v=>S.stage=v);pick('#q-mins',v=>S.mins=+v);pick('#q-days',v=>{v=+v;S.days=S.days.includes(v)?S.days.filter(x=>x!=v):[...S.days,v]});
+$('#installbox').addEventListener('click',e=>{if(e.target.dataset.skip){S.skip=1;save();home()}});
+$('#build').addEventListener('click',()=>{S.built=true;save();try{navigator.storage?.persist?.()}catch(e){}location.hash='week'});
+function path(){const nx=S.built&&sessions()[0];$('#stages').innerHTML=G.map((g,k)=>`<div class="card stage"><h2>${g}</h2>${L.map((l,i)=>l.g!=k?'':`<a class="les" href="#lesson-${i+1}"><span class="pip ${full(i)?'full':S.learn[i]||S.prac[i]?'half':''}">${full(i)?'✓':i+1}</span><div><b>${l.t}</b><p class="sm soft">${nx&&nx.i==i?'Your next lesson. ':''}${l.sum}</p></div></a>`).join('')}</div>`).join('')}
+function gloss(){const q=$('#find').value.trim().toLowerCase(),r=Z.filter(z=>(z[0]+' '+z[1]).toLowerCase().includes(q));$('#gloss').innerHTML=r.map(z=>`<div><span class="cap">${z[0][0]}</span><dt>${z[0]}</dt><dd>${z[1]}</dd></div>`).join('');$('#none').hidden=r.length>0}
+$('#find').addEventListener('input',gloss);gloss();
+let bear=false,ans=null,cur=0;
+function lesson(){const l=L[cur],o=order(),p=o.indexOf(cur),nx=o[p+1],two=l.c&&!CH[l.c].one;
+ $('#v-lesson').innerHTML=`<a href="#path" class="sm" style="min-height:44px;display:flex;align-items:center">All lessons</a><div class="stack"><h1>${l.t}</h1><p class="soft">Lesson ${cur+1} of 12. ${l.sum}.</p></div>
+ <div class="lesson"><div class="side"><div class="card fig">${two?`<div class="seg"><button data-b="0" aria-pressed="${!bear}">Bullish</button><button data-b="1" aria-pressed="${bear}">Bearish</button></div>`:''}${l.html||l.svg||chart(l.c,bear&&two)}</div><div class="card body">${l.b}</div></div>
+ <div class="side"><div class="card"><h2 style="margin-bottom:10px">Quick check</h2><p>${l.q[0]}</p>${l.q[1].map((a,j)=>`<button class="opt ${ans==null?'':j==l.q[2]?'yes':'no'}" data-a="${j}" style="margin-top:8px" ${ans==null?'':'disabled'}>${esc(a)}</button>`).join('')}<p role="status" style="margin-top:${ans==null?0:12}px">${ans==null?'':`<b>${ans==l.q[2]?"That's it.":'Not quite.'}</b> ${l.q[3]}`}</p></div>
+ <div class="card"><h2 style="margin-bottom:10px">Practice tonight</h2><p>${l.do}</p><p class="sm soft" style="margin-top:10px"><b>Demo only.</b> No real money is needed for any lesson.</p></div>
+ <div class="card"><div style="display:grid;gap:10px"><button class="btn ${S.learn[cur]?'':'pri'}" data-m="learn">${S.learn[cur]?'✓ Learned (tap to undo)':'I learned it'}</button><button class="btn ${S.prac[cur]?'':'pri'}" data-m="prac">${S.prac[cur]?'✓ Practiced (tap to undo)':'I practiced it'}</button>${nx!=null?`<a class="btn" href="#lesson-${nx+1}">Next: ${L[nx].t}</a>`:''}</div><p class="sm soft" style="margin-top:12px">Stuck? <a href="@@COMMUNITY@@" target="_blank" rel="noopener">Ask in the free community</a></p></div></div></div>`}
+$('#v-lesson').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.b)bear=b.dataset.b=='1';if(b.dataset.a)ans=+b.dataset.a;if(b.dataset.m){const m=S[b.dataset.m];m[cur]?delete m[cur]:(m[cur]=1,S.last=iso(new Date()));save();if(m[cur]&&ndone()==12){location.hash='complete';return}}lesson()});
+function week(){const v=$('#v-week');if(!S.built||!S.days.length){v.innerHTML=`<h1>My week</h1><div class="card stack"><p>Answer three quick questions and your study week fills in here.</p><a class="btn pri" href="#home">Find my starting point</a></div>`;return}
+ const q=sessions(),wk=Math.ceil(q.length/S.days.length),now=new Date(),t=S.mins==10?{learn:['Read the lesson (6 min)','Take the quick check (4 min)'],prac:['Open one chart','Do the practice task (10 min)']}:0;let k=0,out='';
+ for(let j=0;j<7;j++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+j),done=j==0&&S.last==iso(d),on=S.days.includes(d.getDay())&&!done,s=on?q[k++]:null;
+ const st=s&&(t?t[s.p[0]]:s.p.length==2?(S.mins==20?['Read the lesson (6 min)','Take the quick check (4 min)','Do the practice task (10 min)']:S.mins==60?['Read the lesson (10 min)','Take the quick check (5 min)','Do the practice task (20 min)','Go through the practice task a second time (15 min)','Write down what you noticed (10 min)']:['Read the lesson (6 min)','Take the quick check (4 min)','Do the practice task (15 min)','Write down what you noticed (5 min)']):s.p[0]=='learn'?['Read the lesson','Take the quick check']:['Do the practice task on a chart']);
+ out+=`<div class="day ${s?'':'off'}"><div><div class="cap d">${j?DN[d.getDay()]:'Today'}</div><span class="sm soft">${d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span></div><div>${s?`<b>${L[s.i].t}</b><ol>${st.map(x=>`<li>${x}</li>`).join('')}</ol><a class="sm" style="display:inline-flex;align-items:center;min-height:44px" href="#lesson-${s.i+1}">Open lesson ${s.i+1}</a>`:`<p class="soft">${done?'You showed up today. That counts.':on?'Review any lesson you like.':'Free. Nothing to do.'}</p>`}</div></div>`}
+ v.innerHTML=`<div class="stack"><h1>My week</h1><p class="soft" style="max-width:62ch">${q.length?`${span()}, ${S.days.length} ${S.days.length>1?'days':'day'} a week. At this pace your first pass through the lessons takes about ${wk} ${wk>1?'weeks':'week'}. Getting good takes longer, and that's normal.`:'All 12 lessons are done. Use these days for chart practice.'}</p></div><div class="card" style="padding-block:4px">${out}</div><div class="card stack"><h3>Life happened?</h3><p class="soft">Miss a day and nothing breaks. The next lesson moves to your next free day.</p><div class="row"><a class="btn" href="#home" data-plan="1">Change my days</a><a class="btn pri" href="@@COMMUNITY@@" target="_blank" rel="noopener">Find an accountability partner</a></div></div>`}
+const bits=o=>L.reduce((n,_,i)=>n+(o[i]?1<<i:0),0),code=()=>['RM1',S.stage=='losing'?'L':S.stage=='new'?'N':'X',S.mins||0,S.days.length?[...S.days].sort().join(''):'x',bits(S.learn).toString(16),bits(S.prac).toString(16)].join('-');
+function restore(t){const m=t.trim().match(/^RM1-([NLX])-(0|10|20|30|60)-(x|[0-6]{1,7})-([0-9a-f]{1,3})-([0-9a-f]{1,3})$/i);if(!m)return false;
+ const st={N:'new',L:'losing'}[m[1].toUpperCase()];if(st)S.stage=st;if(+m[2])S.mins=+m[2];if(m[3].toLowerCase()!='x')S.days=[...new Set([...m[3]].map(Number))];
+ [['learn',m[4]],['prac',m[5]]].forEach(([k,h])=>L.forEach((_,i)=>{if(parseInt(h,16)>>i&1)S[k][i]=1}));S.built=!!(S.stage&&S.mins&&S.days.length);save();return true}
+const copy=(t,b)=>{const old=b.textContent;Promise.resolve(navigator.clipboard?.writeText(t)??Promise.reject()).then(()=>b.textContent='Copied',()=>b.textContent='Press and hold to copy it').finally(()=>setTimeout(()=>b.textContent=old,2200))};
+function appView(){$('#mycode').value=code();$('#inapp').hidden=!INAPP;$('#oneTap').hidden=!prompt1||APP;$('#guides').hidden=APP;if(APP)$('#appsub').textContent="You're using it from your home screen. You're all set.";if(AND)$('#guides').prepend($('#g-and'))}
+$('#copycode').addEventListener('click',e=>{$('#mycode').select();copy(code(),e.target)});
+$('#copylink').addEventListener('click',e=>copy(location.href.split('#')[0],e.target));
+$('#restore').addEventListener('click',()=>{const ok=restore($('#paste').value);$('#codemsg').textContent=ok?`Restored. ${ndone()} of 12 lessons done.`:"That code doesn't look right. Copy the whole code, starting with RM1.";if(ok){$('#paste').value='';$('#mycode').value=code()}});
+$('#install').addEventListener('click',async()=>{if(!prompt1)return;prompt1.prompt();await prompt1.userChoice;prompt1=null;appView()});
+function complete(){const n=12-ndone();$('#doneh').textContent=n?'What comes after your Roadmap':'You finished your Roadmap';$('#donesub').textContent=n?`You have ${n} ${n>1?'lessons':'lesson'} to go. Here's where you're headed when you finish.`:'Twelve lessons, learned and practiced around a full life. You kept showing up, and that habit is what you keep building on.'}
+let toSetup=false;$('#v-week').addEventListener('click',e=>{if(e.target.dataset.plan)toSetup=true});
+function route(){let h=location.hash.slice(1)||'home',m=h.match(/^lesson-(\d+)$/),v=m&&L[m[1]-1]?'lesson':h=='glossary'?'path':['home','path','week','community','resources','app','complete'].includes(h)?h:'home';
+ if(v=='lesson'){cur=m[1]-1;ans=null;bear=false}
+ ({home,path,lesson,week,app:appView,complete}[v]||(()=>{}))();
+ for(const s of ['home','path','lesson','week','community','resources','app','complete'])$('#v-'+s).hidden=s!=v;
+ document.querySelectorAll('nav a').forEach(a=>a.dataset.t==({lesson:'path',app:'resources',complete:'home'}[v]||v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(h=='glossary')$('#glossary').scrollIntoView();else if(toSetup&&v=='home')$('#setup').scrollIntoView();else scrollTo(0,0);toSetup=false}
+addEventListener('hashchange',route);route();
+if(!PREVIEW&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
