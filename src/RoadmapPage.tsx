@@ -24,7 +24,7 @@ const includes = [
   { icon: ShieldCheck, title: 'Risk first, demo always', body: 'You learn to protect your money before you read a single chart, and every exercise is done on a demo account.' },
   { icon: CandlestickChart, title: '12 short interactive lessons', body: 'From your first candle to market structure and smart money concepts, on charts that show both directions.' },
   { icon: CircleHelp, title: 'Quick checks and chart practice', body: 'A question and a hands-on task in every lesson, so you know it before you move on.' },
-  { icon: Smartphone, title: 'Made for your phone', body: 'Add it to your home screen on iPhone or Android and open it like an app.' },
+  { icon: Smartphone, title: 'Made for your phone', body: 'Add the Roadmap to your home screen on iPhone or Android and open your lessons with one tap.' },
   { icon: BookOpen, title: 'Trading words, A to Z', body: 'Plain-English meanings you can search whenever a word slips.' },
   { icon: Download, title: 'Bonus ebook', body: 'The Beginner Trading Roadmap PDF, with forex vs. futures in plain English, a 7-day practice plan and worksheets.' },
   { icon: HeartHandshake, title: 'A women-only learning community', body: 'A free, supportive space to ask questions and learn alongside other women.' },
@@ -38,13 +38,13 @@ const shots = [
 
 const steps = [
   { n: '1', title: 'Get your free access', body: 'Enter your first name and email. Your access link arrives in your inbox.' },
-  { n: '2', title: 'Build your week', body: 'Open it on your phone, add it to your home screen and choose the days that work for you.' },
+  { n: '2', title: 'Build your week', body: 'Open the Roadmap on your phone, answer three quick questions and choose the days that work for you.' },
   { n: '3', title: 'Learn alongside other women', body: 'Work through the lessons at your pace, and join the free Roadmap community for support. Each request is reviewed.' },
 ]
 
 const faqs = [
   { q: 'Is it really free?', a: 'Yes. The interactive Roadmap, the bonus ebook and the Roadmap community are all free. No card is needed.' },
-  { q: 'Do I need to download an app?', a: 'No app store needed. It opens in your phone’s browser, and you can add it to your home screen in a few taps. The steps are inside.' },
+  { q: 'Do I need to download an app?', a: 'No app store needed. The Roadmap opens in your phone’s browser, and you can add it to your home screen in a few taps. The steps are inside.' },
   { q: 'Will my progress be saved?', a: 'Yes, on the phone or computer you use. There’s no account to create, so your progress can be lost if you switch browsers or clear your browser data. A progress code inside lets you back it up or move it.' },
   {
     q: 'Who can join the Roadmap community?',

@@ -24,7 +24,7 @@ export default function RoadmapThanksPage() {
             Check your email for your Roadmap link. If it’s not there in a few minutes, look in spam or Promotions.
           </p>
           <p className="mt-3 leading-relaxed text-white/70">
-            Open it in Safari on iPhone or Chrome on Android, so you can add it to your home screen.
+            Open the link in Safari on iPhone or Chrome on Android, so you can add the Roadmap to your home screen.
           </p>
           <div className="mt-8 space-y-3">
             <a href={ROADMAP_COMMUNITY} className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-rose px-6 text-sm font-extrabold uppercase tracking-[0.08em] text-ink shadow-glow transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
