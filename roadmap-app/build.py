@@ -38,24 +38,48 @@ HEAD = '''<meta name="description" content="Free beginner trading lessons from T
 <meta name="apple-mobile-web-app-title" content="Roadmap">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">'''
 PHEAD = '''<meta name="claude:search" content="Preview of a free beginner trading app from The Profit Penthouse for busy career women. Pick a starting point and free evenings, get a weekly study plan, and work through 12 lessons that start with risk and demo trading, then market structure and smart money concepts, with pink candlestick charts, quick checks, a glossary, an install guide and a completion page. Black, blush pink and gold.">'''
-s = (HERE / 'app.html').read_text()
-s = s.replace('<!--HEAD-->', PHEAD if PREVIEW else HEAD).replace('@@PREVIEW@@', 'true' if PREVIEW else 'false')
-s = s.replace('@@BOOKS@@', ''.join(f'<a href="{u}" target="_blank" rel="noopener"><div><b>{t}</b><p class="sm soft">{d}</p></div><span class="go">See book</span></a>' for t, d, u in BOOKS))
-for k, v in LINKS.items():
-    s = s.replace(f'@@{k}@@', v)
-for k, (src, dst, mime) in FILES.items():
-    if PREVIEW:
-        s = s.replace(f'@@{k}@@', f'data:{mime};base64,' + base64.b64encode(src.read_bytes()).decode())
-    else:
-        s = s.replace(f'@@{k}@@', dst)
+OGIMG = 'https://theprofitpenthouse.com/og-image.jpg'
+TITLE, DESC = 'Learn to Trade Around the Life You Already Have', 'A free interactive Trading Roadmap for busy women: 12 short lessons, planned around your week.'
+SHEAD = f'''<meta name="description" content="{DESC} From The Profit Penthouse.">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://theprofitpenthouse.com/roadmap">
+<meta property="og:type" content="website"><meta property="og:site_name" content="The Profit Penthouse">
+<meta property="og:url" content="https://theprofitpenthouse.com/roadmap">
+<meta property="og:title" content="{TITLE}"><meta property="og:description" content="{DESC}">
+<meta property="og:image" content="{OGIMG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{TITLE}">
+<meta name="twitter:description" content="{DESC}"><meta name="twitter:image" content="{OGIMG}">'''
+
+
+def render(kind):
+    """kind: access (the Roadmap, no form), signup (/roadmap, form required) or preview (both in one page)"""
+    s = (HERE / 'app.html').read_text()
+    s = s.replace('<!--HEAD-->', {'access': HEAD, 'signup': SHEAD, 'preview': PHEAD}[kind])
+    if kind == 'signup':
+        s = s.replace('<title>Your Trading Roadmap</title>', '<title>Free Interactive Trading Roadmap | The Profit Penthouse</title>')
+    s = s.replace('@@PREVIEW@@', str(kind == 'preview').lower()).replace('@@GATE@@', str(kind != 'access').lower())
+    s = s.replace('@@BOOKS@@', ''.join(f'<a href="{u}" target="_blank" rel="noopener"><div><b>{t}</b><p class="sm soft">{d}</p></div><span class="go">See book</span></a>' for t, d, u in BOOKS))
+    for k, v in LINKS.items():
+        s = s.replace(f'@@{k}@@', v)
+    for k, (src, dst, mime) in FILES.items():
+        url = {'access': dst, 'signup': '/roadmap/access/' + dst, 'preview': ''}[kind] or f'data:{mime};base64,' + base64.b64encode(src.read_bytes()).decode()
+        s = s.replace(f'@@{k}@@', url)
+    assert '@@' not in s
+    return s
+
+
+if PREVIEW:
+    out = pathlib.Path(sys.argv[2])
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'index.html').write_text(render('preview'))
+else:
+    for src, dst, _ in FILES.values():
         (OUT / dst).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, OUT / dst)
-assert '@@' not in s
-out = pathlib.Path(sys.argv[2]) if PREVIEW else OUT
-out.mkdir(parents=True, exist_ok=True)
-(out / 'index.html').write_text(s)
-if not PREVIEW:
+    (OUT / 'index.html').write_text(render('access'))
+    (HERE / 'roadmap-page.html').write_text(render('signup'))
     for f in ('sw.js', 'manifest.webmanifest'):
         shutil.copyfile(HERE / f, OUT / f)
     shutil.copytree(HERE / 'icons', OUT / 'icons', dirs_exist_ok=True)
-print(out, len(s))
+print('built')
