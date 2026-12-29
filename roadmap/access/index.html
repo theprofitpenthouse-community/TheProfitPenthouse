@@ -83,10 +83,8 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:700;padding:0}
 <section id="v-home">
   <div class="hero">
     <div class="stack"><h1 id="hi">Learn to trade around the life you already have</h1><p class="soft" id="sub" style="max-width:62ch">Twelve short lessons, in order, on the evenings you actually have free. Market structure and smart money concepts, from A to Z.</p></div>
-    <div class="card pathchart"><div class="row" style="justify-content:space-between"><b class="sm">Your path: 12 lessons, one candle each</b><span class="sm soft" id="count"></span></div><div id="pathsvg"></div></div>
   </div>
   <div id="installbox"></div>
-  <div id="nextbox"></div>
   <div class="card" id="setup">
     <h2 id="setuph" style="margin-bottom:16px">Where should you start?</h2>
     <fieldset><legend>Which one sounds like you?</legend><div class="opts" id="q-stage">
@@ -98,6 +96,7 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:700;padding:0}
     <p class="sm soft" style="margin-top:14px"><b>Your progress is saved only on this device and in this browser.</b> Switching browsers or clearing your browser data can erase it. <a href="#app">How to keep it safe</a></p>
   </div>
   <div class="card stack"><h2>Your bonus ebook</h2><p class="soft">The Beginner Trading Roadmap PDF covers forex vs. futures in plain English, with a 7-day practice plan and fillable worksheets.</p><a class="btn" href="https://drive.google.com/file/d/1p4inX6MqAYpmJZY-x2xfYtgGaYGCN5uz/view?usp=drivesdk" target="_blank" rel="noopener">Open the ebook</a></div>
+  <a class="btn pri" href="#path" id="golessons" style="min-height:54px">Go to my lessons</a>
 </section>
 <style>
 .stage{display:grid;gap:0;padding:8px 20px}
@@ -114,6 +113,8 @@ dl .cap{font-size:28px;color:var(--pink);grid-row:span 2}dt{font-weight:700}dd{m
 </style>
 <section id="v-path" hidden>
   <div class="stack"><h1>Your lessons</h1><p class="soft" style="max-width:62ch">Each lesson has two parts: learn it, then practice it on a chart. Everything here is practiced on a demo account, with no real money.</p></div>
+  <div class="card pathchart"><div class="row" style="justify-content:space-between"><b class="sm">Your path: 12 lessons, one candle each</b><span class="sm soft" id="count"></span></div><div id="pathsvg"></div></div>
+  <div id="nextbox"></div>
   <div class="stages" id="stages"></div>
   <div class="card"><h2 id="glossary" style="margin-bottom:14px">Trading words, A to Z</h2><label class="sm soft" for="find">Search a word</label><input type="search" id="find" placeholder="Try liquidity or stop"><dl id="gloss" style="margin-top:14px"></dl><p id="none" class="soft" hidden style="padding-top:14px">No match. Ask it in the community and someone will help.</p></div>
 </section>
@@ -269,9 +270,7 @@ const span=()=>S.mins==60?'1 hour':S.mins+' minutes',what=s=>s.p.length==2?'Lear
 function home(){
  const h=new Date().getHours(),n=ndone(),nx=sessions()[0];
  $('#hi').textContent=S.built?'Good '+(h<12?'morning':h<17?'afternoon':'evening'):'Learn to trade around the life you already have';
- $('#sub').textContent=S.built?(nx?'Your next step is ready. One sitting is enough for today.':'You finished all 12 lessons. Keep practicing and keep the journal going.'):'Twelve short lessons, in order, on the evenings you actually have free. Market structure and smart money concepts, from A to Z.';
- $('#count').textContent=n+' of 12 done';$('#pathsvg').innerHTML=pathSvg();
- $('#nextbox').innerHTML=!S.built?'':nx?`<div class="card next stack"><p class="sm soft">Next up, lesson ${nx.i+1}. ${what(nx)}, ${span()}.</p><h2>${L[nx.i].t}</h2><p>${L[nx.i].sum}.${nx.i==0?(S.stage=='losing'?' You start here because fixing risk comes before finding better entries. Practice on demo while you rebuild.':' You start here because protecting your money comes before reading a single chart.'):''}</p><div class="row"><a class="btn pri" href="#lesson-${nx.i+1}">Start this lesson</a><a class="btn" href="#week">See my week</a></div></div>`:`<div class="card next stack"><h2>All 12 done</h2><p>That took real commitment. See what comes next.</p><a class="btn pri" href="#complete">See my next step</a></div>`;
+ $('#sub').textContent=S.built?(nx?'Your lessons are ready. One sitting is enough for today.':'You finished all 12 lessons. Keep practicing and keep the journal going.'):'Twelve short lessons, in order, on the evenings you actually have free. Market structure and smart money concepts, from A to Z.';
  $('#installbox').innerHTML=!APP&&(IOS||AND)&&!S.skip?`<div class="card next stack"><h2>First, put it on your phone</h2><p>${INAPP?'Open this in Safari or Chrome, then add it to your home screen.':'Add it to your home screen before you build your week.'} It works like an app, and your progress starts in the right place.</p><div class="row"><a class="btn pri" href="#app">Show me how</a><button class="btn" data-skip="1">Not now</button></div></div>`:'';
  $('#setuph').textContent=S.built?'Change my plan':'Where should you start?';$('#build').textContent=S.built?'Update my week':'Build my week';
  press()}
@@ -281,7 +280,9 @@ const pick=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest(
 pick('#q-stage',v=>S.stage=v);pick('#q-mins',v=>S.mins=+v);pick('#q-days',v=>{v=+v;S.days=S.days.includes(v)?S.days.filter(x=>x!=v):[...S.days,v]});
 $('#installbox').addEventListener('click',e=>{if(e.target.dataset.skip){S.skip=1;save();home()}});
 $('#build').addEventListener('click',()=>{S.built=true;save();try{navigator.storage?.persist?.()}catch(e){}location.hash='week'});
-function path(){const nx=S.built&&sessions()[0];$('#stages').innerHTML=G.map((g,k)=>`<div class="card stage"><h2>${g}</h2>${L.map((l,i)=>l.g!=k?'':`<a class="les" href="#lesson-${i+1}"><span class="pip ${full(i)?'full':S.learn[i]||S.prac[i]?'half':''}">${full(i)?'✓':i+1}</span><div><b>${l.t}</b><p class="sm soft">${nx&&nx.i==i?'Your next lesson. ':''}${l.sum}</p></div></a>`).join('')}</div>`).join('')}
+function path(){const n=ndone(),nx=sessions()[0];$('#count').textContent=n+' of 12 done';$('#pathsvg').innerHTML=pathSvg();
+ $('#nextbox').innerHTML=!S.built?'':nx?`<div class="card next stack"><p class="sm soft">Next up, lesson ${nx.i+1}. ${what(nx)}, ${span()}.</p><h2>${L[nx.i].t}</h2><p>${L[nx.i].sum}.${nx.i==0?(S.stage=='losing'?' You start here because fixing risk comes before finding better entries. Practice on demo while you rebuild.':' You start here because protecting your money comes before reading a single chart.'):''}</p><div class="row"><a class="btn pri" href="#lesson-${nx.i+1}">Start this lesson</a><a class="btn" href="#week">See my week</a></div></div>`:`<div class="card next stack"><h2>All 12 done</h2><p>That took real commitment. See what comes next.</p><a class="btn pri" href="#complete">See my next step</a></div>`;
+$('#stages').innerHTML=G.map((g,k)=>`<div class="card stage"><h2>${g}</h2>${L.map((l,i)=>l.g!=k?'':`<a class="les" href="#lesson-${i+1}"><span class="pip ${full(i)?'full':S.learn[i]||S.prac[i]?'half':''}">${full(i)?'✓':i+1}</span><div><b>${l.t}</b><p class="sm soft">${S.built&&nx&&nx.i==i?'Your next lesson. ':''}${l.sum}</p></div></a>`).join('')}</div>`).join('')}
 function gloss(){const q=$('#find').value.trim().toLowerCase(),r=Z.filter(z=>(z[0]+' '+z[1]).toLowerCase().includes(q));$('#gloss').innerHTML=r.map(z=>`<div><span class="cap">${z[0][0]}</span><dt>${z[0]}</dt><dd>${z[1]}</dd></div>`).join('');$('#none').hidden=r.length>0}
 $('#find').addEventListener('input',gloss);gloss();
 let bear=false,ans=null,cur=0;
