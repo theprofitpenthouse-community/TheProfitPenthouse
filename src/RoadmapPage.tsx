@@ -37,8 +37,8 @@ const shots = [
 ]
 
 const steps = [
-  { n: '1', title: 'Get your free access', body: 'Enter your first name and email. Your access link arrives in your inbox.' },
-  { n: '2', title: 'Build your week', body: 'Open the Roadmap on your phone, answer three quick questions and choose the days that work for you.' },
+  { n: '1', title: 'Get your free access', body: 'Enter your first name and email, and your Roadmap opens right away.' },
+  { n: '2', title: 'Build your week', body: 'Answer three quick questions and choose the days that work for you.' },
   { n: '3', title: 'Learn alongside other women', body: 'Work through the lessons at your pace, and join the free Roadmap community for support. Each request is reviewed.' },
 ]
 
@@ -60,8 +60,14 @@ const faqs = [
   { q: 'I’m brand new. Is this for me?', a: 'Yes. It starts at the very beginning and builds one step at a time. If you’ve already started and keep losing, it gives you a path for that too.' },
 ]
 
-function goToConfirmation(name: string) {
-  window.setTimeout(() => window.location.assign(`./roadmap-thanks.html${name ? `?name=${encodeURIComponent(name)}` : ''}`), 400)
+/** After Kit has the signup, open the Roadmap right away. The name stays in this browser so the Roadmap can greet her. */
+function openRoadmap(name: string) {
+  try {
+    const key = 'tpp-trading-roadmap-v2'
+    const saved = { stage: null, mins: null, days: [], built: false, learn: {}, prac: {}, last: null, ...JSON.parse(localStorage.getItem(key) ?? '{}') }
+    localStorage.setItem(key, JSON.stringify({ ...saved, name: name.slice(0, 40), joined: 1 }))
+  } catch { /* storage blocked: the link below still opens the Roadmap */ }
+  window.setTimeout(() => window.location.assign('/roadmap/access/?from=signup'), 400)
 }
 
 /** /roadmap — Instagram landing page for the free roadmap. One conversion: the Kit opt-in. */
@@ -92,14 +98,14 @@ export default function RoadmapPage() {
               {(
                 <>
                   <h2 className="display-sm text-white">Get your free access</h2>
-                  <p className="mt-2 text-sm text-white/60">Enter your first name and email, and your Roadmap link goes straight to your inbox.</p>
+                  <p className="mt-2 text-sm text-white/60">Enter your first name and email, and your Roadmap opens right away. I’ll email you the link too, so you can always find it.</p>
                   <div className="mt-6">
                     <KitForm
                       formId={formId}
                       button="Get My Free Trading Roadmap"
-                      success="Check your email for your Roadmap link."
+                      success="Opening your Roadmap now."
                       location="roadmap_landing"
-                      onSuccess={goToConfirmation}
+                      onSuccess={openRoadmap}
                     />
                   </div>
                   <p className="mt-5 text-xs leading-relaxed text-white/45">
@@ -230,7 +236,7 @@ export default function RoadmapPage() {
             <h2 id="rm-final" className="display-md text-white">Start with the <span className="foil-text">roadmap.</span></h2>
             <p className="mx-auto mt-4 max-w-xl text-white/70">It’s free, it’s self-paced, and it’s the first step into The Profit Penthouse.</p>
             <div className="mx-auto mt-8 max-w-md text-left">
-              <KitForm formId={formId} button="Get My Free Trading Roadmap" success="Check your email for your Roadmap link." location="roadmap_landing_bottom" onSuccess={goToConfirmation} />
+              <KitForm formId={formId} button="Get My Free Trading Roadmap" success="Opening your Roadmap now." location="roadmap_landing_bottom" onSuccess={openRoadmap} />
             </div>
           </Reveal>
           <p className="mx-auto mt-10 max-w-3xl text-center text-xs leading-relaxed text-white/40">

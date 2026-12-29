@@ -10,6 +10,7 @@ PREVIEW = sys.argv[1:2] == ['preview']
 LINKS = {
     'COMMUNITY': 'https://www.skool.com/trading-roadmap-for-busy-women-6128/about',
     'CLASSROOM': 'https://www.skool.com/trading-roadmap-for-busy-women-6128/classroom',
+    'KITFORM': '10234984',  # the roadmap form, same as kitRoadmapFormId in src/config.ts
     'INNER': 'https://theprofitpenthouse.com',
     'CCTP': 'https://cctrendpro.com/ref/theprofitpenthouse',
     'YOUTUBE': 'https://youtube.com/playlist?list=PLEnKG8lRvnT4&amp;si=kISBC-LisIyg33ED',
