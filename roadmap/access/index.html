@@ -61,7 +61,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}}
 <a href="#path" data-t="path"><svg viewBox="0 0 24 24"><path d="M6 4v16M4 8h4v7H4zM12 3v16M10 6h4v8h-4zM18 5v16M16 9h4v8h-4z"/></svg><span>Beginner <br>Lessons</span></a>
 <a href="#plan" data-t="week"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>My Trading <br>Plan</span></a>
 <a href="#community" data-t="community"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 14.2c2.8.2 5 2.5 5 5.8"/><circle cx="17" cy="9" r="2.4"/></svg><span>Roadmap <br>Community</span></a>
-<a href="https://www.skool.com/the-profit-penthouse-6394" target="_blank" rel="noopener" aria-label="Inner Circle on Skool (opens in a new tab)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Inner <br>Circle</span></a>
+<a href="#circle" data-t="circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Inner <br>Circle</span></a>
 <a href="#resources" data-t="resources"><svg viewBox="0 0 24 24"><path d="M7 4h10l4 5-9 11L3 9zM3 9h18"/></svg><span>Beginner <br>Resources</span></a>
 </nav></div></header>
 <main>
@@ -162,6 +162,13 @@ dl .cap{font-size:28px;color:var(--pink);grid-row:span 2}dt{font-weight:700}dd{m
       <div class="tf"><b>Step 3</b><span>Say hello and tell us which lesson you're on.</span></div></div>
   </div>
   <p class="soft">This is education and support. We don't send trade signals or tell you what to buy or sell.</p>
+</section>
+<section id="v-circle" hidden>
+  <div class="stack"><h1>The Inner Circle</h1><p class="soft" style="max-width:62ch">The Profit Penthouse Inner Circle is our private, members-only community on Skool. This page explains what it is and how it fits with your Roadmap.</p></div>
+  <div class="card join stack" style="padding:clamp(24px,6vw,40px)"><h2 style="font-size:32px">Already a member?</h2><p>Go straight to the Inner Circle on Skool.</p><a class="btn" href="https://www.skool.com/the-profit-penthouse-6394" target="_blank" rel="noopener">Enter the Inner Circle</a><p class="sm">You may need to log in to Skool first.</p></div>
+  <div class="card"><h2>How the two fit together</h2><div class="tf"><b>Roadmap</b><span><strong>Beginner.</strong> The basics, one short lesson at a time, plus the free Roadmap Community. You’re here now.</span></div><div class="tf"><b>Inner Circle</b><span><strong>Advanced.</strong> Where you go deeper once the basics make sense.</span></div></div>
+  <div class="card"><h2>What members have</h2><div class="tf"><b>Lessons</b><span>Self-paced forex and futures classes on price action and market structure.</span></div><div class="tf"><b>Suite</b><span>The Inner Circle Penthouse Suite, with advanced lessons, a risk calculator, a trading journal and a daily routine.</span></div><div class="tf"><b>Practice</b><span>Charting exercises and monthly challenges.</span></div><div class="tf"><b>Tools</b><span>A workbook, trading plan templates and journals.</span></div><div class="tf"><b>Mindset</b><span>Risk management and trading psychology.</span></div><div class="tf"><b>Support</b><span>Other women to learn with and stay accountable to.</span></div></div>
+  <div class="card stack"><h2>Not a member yet?</h2><p>There’s no rush. Finish your beginner lessons first. The free <a href="#community">Roadmap Community</a> is also the first step, because every Inner Circle member starts there.</p><p>When you feel ready, you can read more at <a href="https://theprofitpenthouse.com" target="_blank" rel="noopener">theprofitpenthouse.com</a>. It’s a paid membership, and it’s for women only.</p><p class="sm soft">The Inner Circle is education and support. It doesn’t include trade signals, and no results are promised.</p></div>
 </section>
 <section id="v-resources" hidden>
   <div class="stack"><h1>Beginner resources</h1><p class="soft">Your ebook, videos and community are free. No card needed.</p></div>
@@ -384,10 +391,10 @@ $('#v-zero').innerHTML=`<a href="#path" class="sm" style="min-height:44px;displa
 <h2>Check yourself</h2><div class="card" id="zq"></div><p class="sm soft">Prices are hypothetical.</p></div>`;zquiz()}
 function complete(){const n=12-ndone();$('#doneh').textContent=n?'What comes after your Roadmap':'You finished your Roadmap';$('#donesub').textContent=n?`You have ${n} ${n>1?'lessons':'lesson'} to go. Here's where you're headed when you finish.`:'Twelve lessons, learned and practiced around a full life. You kept showing up, and that habit is what you keep building on.'}
 $('#v-week').addEventListener('click',e=>{if(e.target.dataset.plan)step=3});
-function route(){let h=!locked()&&location.hash.slice(1)||'home',m=h.match(/^lesson-(\d+)$/),v=['plan','week','rules'].includes(h)?'week':m&&L[m[1]-1]?'lesson':h=='glossary'?'path':['home','path','zero','sessions','week','community','resources','app','complete'].includes(h)?h:'home';
+function route(){let h=!locked()&&location.hash.slice(1)||'home',m=h.match(/^lesson-(\d+)$/),v=['plan','week','rules'].includes(h)?'week':m&&L[m[1]-1]?'lesson':h=='glossary'?'path':['home','path','zero','sessions','week','community','circle','resources','app','complete'].includes(h)?h:'home';
  if(v=='lesson'){cur=m[1]-1;ans=null;bear=false}
  ({home,path,lesson,zero,sessions:sessionsView,week,app:appView,complete}[v]||(()=>{}))();
- for(const s of ['home','path','lesson','zero','sessions','week','community','resources','app','complete'])$('#v-'+s).hidden=s!=v;
+ for(const s of ['home','path','lesson','zero','sessions','week','community','circle','resources','app','complete'])$('#v-'+s).hidden=s!=v;
  document.querySelectorAll('nav a').forEach(a=>a.dataset.t==({lesson:'path',zero:'path',sessions:'week',app:'resources',complete:'home'}[v]||v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(h=='glossary')$('#glossary').scrollIntoView();else if(h=='rules')$('#tp').scrollIntoView();else scrollTo(0,0);if(v=='week')fresh=false;$('#v-'+v).classList.remove('in');void $('#v-'+v).offsetWidth;$('#v-'+v).classList.add('in')}
 document.querySelectorAll('a[href="#home"][data-t],a.brand').forEach(a=>a.addEventListener('click',()=>{step=0;if(location.hash=='#home'||!location.hash)home()}));
