@@ -42,7 +42,9 @@ Any button whose link is blank shows a gold **Preview mode** bar and opens a "se
 ## Interactive Trading Roadmap (`/roadmap/access/`)
 
 - Edit `roadmap-app/app.html`, then run `python3 roadmap-app/build.py`. It writes `public/roadmap/access/`, which `npm run build` copies into `dist/`.
-- `public/roadmap/index.html` forwards `/roadmap/` to the opt-in page. The bonus ebook opens from Google Drive (link in `roadmap-app/build.py`), so that file must stay shared with anyone who has the link.
+- `/roadmap` opens the Roadmap directly: publish `roadmap-app/roadmap-page.html` as `roadmap.html` on `main` (not the Vite-built `roadmap.html`, which is the older long opt-in page, kept as a backup). Sign-ups go to Kit form `10234984` from the Roadmap's first screen.
+- Email links use `/roadmap/access/?from=email`, which skips the sign-up form.
+- `public/roadmap/index.html` forwards `/roadmap/` there too. The bonus ebook opens from Google Drive (link in `roadmap-app/build.py`), so that file must stay shared with anyone who has the link.
 - If a font, icon or photo changes, raise the cache number in `roadmap-app/sw.js`.
 - Progress is stored only in the visitor's browser. No accounts, database or paid services.
 
