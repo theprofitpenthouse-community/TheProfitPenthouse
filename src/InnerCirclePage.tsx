@@ -12,7 +12,7 @@ import { track } from './lib/analytics'
  * There is no checkout on this page: members upgrade from inside the Skool community. See inner-circle-upgrade-plan.md in the project.
  */
 const plus = [
-  { icon: MonitorPlay, text: 'One live educational webinar each week' },
+  { icon: MonitorPlay, text: 'Live educational webinars' },
   { icon: ChartCandlestick, text: 'Guided forex and futures chart analysis' },
   { icon: FlaskConical, text: 'Live backtesting workshops' },
   { icon: Layers, text: 'Market structure and price action breakdowns' },
@@ -50,11 +50,11 @@ export default function InnerCirclePage() {
       'What happens to my Community membership when I upgrade?',
       billingConfirmed
         ? 'Your Inner Circle subscription replaces your Community subscription. You will not be charged for both memberships. You keep everything in the Community, plus everything the Inner Circle adds.'
-        : 'You keep everything in the Community. The Inner Circle includes all of it, plus weekly live education. Your billing details are shown at checkout inside Skool before you confirm the upgrade.',
+        : 'You keep everything in the Community. The Inner Circle includes all of it, plus live education. Your billing details are shown at checkout inside Skool before you confirm the upgrade.',
     ],
     [
-      'What is the weekly webinar like?',
-      'One live educational webinar each week. Sessions include guided forex and futures chart analysis, backtesting workshops, market structure and price action breakdowns, and interactive Q&A. The day and time are posted inside the community.',
+      'What are the live webinars like?',
+      'They’re live educational sessions. They include guided forex and futures chart analysis, backtesting workshops, market structure and price action breakdowns, and interactive Q&A. The day and time are posted inside the community.',
     ],
     [
       'How does the founding-member rate work?',
@@ -90,7 +90,7 @@ export default function InnerCirclePage() {
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-blush">Exclusive for community members</p>
             <h1 id="ic-title" className="display-xl mt-4 foil-text">Welcome to the Inner Circle.</h1>
             <p className="mx-auto mt-5 max-w-2xl text-xl font-semibold leading-snug text-white [text-wrap:balance] sm:text-2xl">
-              Ready to go beyond self-paced lessons? Join us for weekly live education, guided chart analysis, backtesting, and deeper conversations about the markets.
+              Ready to go beyond self-paced lessons? Join us for live education, guided chart analysis, backtesting, and deeper conversations about the markets.
             </p>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/70 [text-wrap:pretty]">
               The Inner Circle is an exclusive educational upgrade for Community members who are ready to take their trading knowledge deeper. It’s interactive education, not access to live trades.
@@ -139,7 +139,7 @@ export default function InnerCirclePage() {
                 {[
                   'Founding rate locked in while your subscription stays continuously active',
                   'Everything in The Profit Penthouse Community',
-                  'Weekly live educational webinar',
+                  'Live educational webinars',
                 ].map((t) => (
                   <li key={t} className="flex gap-3">
                     <Check size={18} className="foil-icon mt-0.5 shrink-0" aria-hidden /> {t}
