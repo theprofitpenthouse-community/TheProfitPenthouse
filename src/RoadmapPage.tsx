@@ -32,7 +32,7 @@ const includes = [
 
 const shots = [
   { src: shotWeek, alt: 'My week screen with lessons planned on the days you choose' },
-  { src: shotHome, alt: 'Home screen showing progress through 12 lessons as pink candles' },
+  { src: shotHome, alt: 'Lessons screen showing progress through 12 lessons as pink candles' },
   { src: shotLesson, alt: 'Lesson screen with a pink candlestick chart' },
 ]
 
