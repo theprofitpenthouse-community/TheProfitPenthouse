@@ -44,7 +44,7 @@ p{margin:0}a{color:var(--pink)}
 nav{display:flex;gap:4px}
 nav a{display:flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:99px;color:var(--soft);font-weight:600;font-size:14px;text-decoration:none}
 nav a[aria-current]{color:var(--pink);background:var(--card2)}
-nav br{display:none}@media(max-width:760px){nav br{display:inline}}
+@media(min-width:761px){nav{gap:2px}nav a{padding:6px 10px;min-width:min-content;text-align:center;line-height:1.25}}@media(min-width:900px){.brand{flex:none}.brand *{white-space:nowrap}}@media(min-width:761px) and (max-width:899px){nav a{padding:6px;font-size:13px}}nav br{display:none}@media(max-width:760px){nav br{display:inline}}
 nav svg{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 main{max-width:1120px;margin:auto;padding:26px 18px 50px}
 main>section{display:grid;gap:16px}
@@ -60,6 +60,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}}
 <a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
 <a href="#path" data-t="path"><svg viewBox="0 0 24 24"><path d="M6 4v16M4 8h4v7H4zM12 3v16M10 6h4v8h-4zM18 5v16M16 9h4v8h-4z"/></svg><span>Beginner <br>Lessons</span></a>
 <a href="#plan" data-t="week"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>My Trading <br>Plan</span></a>
+<a href="#mindset" data-t="mindset"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20z"/></svg>Mindset</a>
 <a href="#community" data-t="community"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 14.2c2.8.2 5 2.5 5 5.8"/><circle cx="17" cy="9" r="2.4"/></svg><span>Roadmap <br>Community</span></a>
 <a href="#circle" data-t="circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Inner <br>Circle</span></a>
 <a href="#resources" data-t="resources"><svg viewBox="0 0 24 24"><path d="M7 4h10l4 5-9 11L3 9zM3 9h18"/></svg><span>Beginner <br>Resources</span></a>
@@ -84,6 +85,7 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:700;padding:0}
 .stack>*+*{margin-top:12px}
 </style>
 <style>
+.vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .welcome{display:grid;gap:18px;justify-items:center;text-align:center;padding:clamp(28px,7vw,52px) clamp(20px,6vw,56px)}
 .welcome img{width:116px;height:116px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--gold);padding:3px;background:var(--bg)}
 .welcome p{max-width:52ch}.welcome .intro{text-align:left}.welcome .btn{min-height:52px;padding-inline:28px;font-size:16px}
@@ -149,6 +151,27 @@ dl .cap{font-size:28px;color:var(--pink);grid-row:span 2}dt{font-weight:700}dd{m
 .menu div{flex:1}.menu .go{color:var(--pink);font-weight:700;font-size:14px;flex:none}
 .me{display:grid;gap:20px;align-items:center}.me img{width:100%;max-width:320px;border-radius:14px;display:block}@media(min-width:700px){.me{grid-template-columns:260px minmax(0,1fr)}}
 </style>
+<section id="v-mindset" hidden>
+  <div class="stack"><h1>Your mindset matters too</h1><p style="max-width:64ch">You can know exactly what to do on a chart and still do something different once money is on the line. That's <b>trading psychology</b>: how your thoughts and emotions affect the decisions you make when you trade.</p><p class="soft" style="max-width:64ch">It isn't extra. A good plan only helps if you're calm enough to follow it.</p></div>
+  <div class="card stack next"><h2>Your daily exercise before you trade</h2><p style="max-width:62ch">I recommend listening to this every day before you open your charts. It's a 15-minute guided meditation I made for women who trade, to help you slow down and start with a clear head.</p>
+    <div class="vid"><iframe id="mindvid" data-src="https://www.youtube-nocookie.com/embed/MkpDeMrAXu4?rel=0&amp;playsinline=1" title="Listen to This Daily: Guided Meditation for Female Traders" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <p class="sm soft">Video not loading? <a href="https://youtu.be/MkpDeMrAXu4" target="_blank" rel="noopener">Watch it on YouTube</a>. You'll need an internet connection.</p>
+    <ol class="steps"><li><span>Sit somewhere quiet and press play. Please don't listen while you're driving.</span></li><li><span>Listen to the end before you open a chart.</span></li><li><span>Read <a href="#rules">your trading rules</a>, then decide if today is a good day to trade.</span></li></ol></div>
+  <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+    <div class="card"><h2 style="margin-bottom:6px">How emotions show up</h2>
+      <div class="tf"><b>Fear</b><span>You close a trade too early, or skip one that fits your plan.</span></div>
+      <div class="tf"><b>FOMO</b><span>The fear of missing out. Price shoots up or drops without you, so you jump in late.</span></div>
+      <div class="tf"><b>Revenge</b><span>You take a loss, then rush into another trade to win it back.</span></div>
+      <div class="tf"><b>Too sure</b><span>A few wins in a row, and you risk more than you planned.</span></div></div>
+    <div class="card"><h2 style="margin-bottom:6px">What a strong mindset looks like</h2>
+      <div class="tf"><b>Prepared</b><span>You know the most you can lose before you enter.</span></div>
+      <div class="tf"><b>Patient</b><span>You wait for your setup, even if that means no trade today.</span></div>
+      <div class="tf"><b>Steady</b><span>A planned loss doesn't change your rules, and neither does a win.</span></div>
+      <div class="tf"><b>Honest</b><span>You judge yourself on following your plan, not on one trade.</span></div></div>
+  </div>
+  <div class="card stack"><h2>Check in with yourself first</h2><ul><li>Am I rested and able to focus?</li><li>Am I trying to win back a loss?</li><li>Do I know my maximum loss for today?</li><li>Would I be okay if I didn't trade at all?</li></ul><p>If something feels off, take the day off. Not trading is a decision too.</p></div>
+  <p class="sm soft">This exercise is for focus and calm. It can't promise better trading results, and it doesn't replace support from a mental health professional.</p>
+</section>
 <section id="v-community" hidden>
   <div class="card join stack" style="padding:clamp(24px,6vw,48px)"><h1>Don't learn this alone</h1><p style="max-width:58ch">Trading Roadmap for Busy Women is our free, women-only community on Skool. Learn next to women who are fitting this around work and family too.</p><a class="btn" href="https://www.skool.com/trading-roadmap-for-busy-women-6128/about" target="_blank" rel="noopener">Join the FREE Roadmap Community</a><p class="sm" style="border-top:1px solid #0b0b0c55;padding-top:14px"><b>This community is exclusively for women.</b> Men, we recommend joining this <a href="https://cctrendpro.com/ref/theprofitpenthouse" target="_blank" rel="noopener">male-led community</a> instead.</p></div>
   <div class="two">
@@ -395,10 +418,11 @@ $('#v-zero').innerHTML=`<a href="#path" class="sm" style="min-height:44px;displa
 <h2>Check yourself</h2><div class="card" id="zq"></div><p class="sm soft">Prices are hypothetical.</p></div>`;zquiz()}
 function complete(){const n=12-ndone();$('#doneh').textContent=n?'What comes after your Roadmap':'You finished your Roadmap';$('#donesub').textContent=n?`You have ${n} ${n>1?'lessons':'lesson'} to go. Here's where you're headed when you finish.`:'Twelve lessons, learned and practiced around a full life. You kept showing up, and that habit is what you keep building on.'}
 $('#v-week').addEventListener('click',e=>{if(e.target.dataset.plan)step=3});
-function route(){let h=!locked()&&location.hash.slice(1)||'home',m=h.match(/^lesson-(\d+)$/),v=['plan','week','rules'].includes(h)?'week':m&&L[m[1]-1]?'lesson':h=='glossary'?'path':['home','path','zero','sessions','week','community','circle','resources','app','complete'].includes(h)?h:'home';
+function route(){let h=!locked()&&location.hash.slice(1)||'home',m=h.match(/^lesson-(\d+)$/),v=['plan','week','rules'].includes(h)?'week':m&&L[m[1]-1]?'lesson':h=='glossary'?'path':['home','path','zero','sessions','week','mindset','community','circle','resources','app','complete'].includes(h)?h:'home';
  if(v=='lesson'){cur=m[1]-1;ans=null;bear=false}
  ({home,path,lesson,zero,sessions:sessionsView,week,app:appView,complete}[v]||(()=>{}))();
- for(const s of ['home','path','lesson','zero','sessions','week','community','circle','resources','app','complete'])$('#v-'+s).hidden=s!=v;
+ for(const s of ['home','path','lesson','zero','sessions','week','mindset','community','circle','resources','app','complete'])$('#v-'+s).hidden=s!=v;
+ const mv=$('#mindvid');if(v=='mindset'){if(!mv.src)mv.src=mv.dataset.src}else mv.removeAttribute('src');  // load only on this tab, stop when you leave
  document.querySelectorAll('nav a').forEach(a=>a.dataset.t==({lesson:'path',zero:'path',sessions:'week',app:'resources',complete:'home'}[v]||v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(h=='glossary')$('#glossary').scrollIntoView();else if(h=='rules')$('#tp').scrollIntoView();else scrollTo(0,0);if(v=='week')fresh=false;$('#v-'+v).classList.remove('in');void $('#v-'+v).offsetWidth;$('#v-'+v).classList.add('in')}
 document.querySelectorAll('a[href="#home"][data-t],a.brand').forEach(a=>a.addEventListener('click',()=>{step=0;if(location.hash=='#home'||!location.hash)home()}));
