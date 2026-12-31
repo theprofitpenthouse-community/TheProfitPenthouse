@@ -1,6 +1,5 @@
 import { BookOpen, CalendarCheck, CandlestickChart, CircleHelp } from 'lucide-react'
 import tool from '../assets/roadmap-tool.webp'
-import { links } from '../config'
 import { CheckoutButton, Heading, Reveal, Section } from './ui'
 
 const inside = [
@@ -24,12 +23,6 @@ export function StartHero() {
           </p>
           <div className="mx-auto mt-7 max-w-md lg:mx-0">
             <CheckoutButton plan="roadmap" label="Get My FREE Trading Roadmap" location="hero" className="w-full" />
-            <p className="mt-4 text-white/70">
-              Already have access?{' '}
-              <a href={links.roadmap} className="inline-block py-1 font-semibold text-blush underline underline-offset-4 hover:text-white">
-                Open your Roadmap
-              </a>
-            </p>
           </div>
           <div className="mx-auto mt-8 max-w-xl border-t border-gold/40 pt-7 lg:mx-0">
             <p className="font-semibold text-gold">What you get, free:</p>
