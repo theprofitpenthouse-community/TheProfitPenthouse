@@ -71,6 +71,19 @@ export default function FoundingInvitePage() {
           </div>
         </Reveal>
 
+        <Reveal delay={0.1} className="mx-auto mt-6 max-w-xl">
+          <div id="free-roadmap" className="rounded-[2rem] border border-white/10 bg-white/[0.02] p-7 text-center sm:p-10">
+            <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-blush">Not ready yet?</p>
+            <h2 className="display-md mt-3 text-white">Start with the free Trading Roadmap</h2>
+            <p className="mt-5 leading-relaxed text-white/75">
+              New to trading, or not ready for a membership? The Roadmap gives you 12 beginner lessons, chart practice and a study plan built around your week. Build your foundation first. The Inner Circle will be here when you’re ready.
+            </p>
+            <a href="/roadmap" className="mt-6 inline-flex w-full items-center justify-center rounded-full border border-blush/40 px-5 py-4 text-center font-semibold text-blush transition hover:text-gold">
+              Get the Free Trading Roadmap
+            </a>
+          </div>
+        </Reveal>
+
         <Reveal delay={0.12} className="mx-auto mt-16 max-w-2xl text-center">
           <p className="text-lg leading-relaxed text-white/75 [text-wrap:pretty]">
             I built this space for women who are ready to learn the markets with structure, patience, and support. I can’t wait to welcome you inside.
