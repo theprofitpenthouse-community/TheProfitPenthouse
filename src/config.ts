@@ -159,11 +159,10 @@ export const siteConfig = {
   },
 }
 
-/** Fixed destinations used on the homepage. */
+/** Fixed destinations used on the homepage. Never put a skool.com link on a public page: an opt-in always comes first. */
 export const links = {
-  /** Opens the Roadmap directly, for women who already signed up. */
-  access: 'https://theprofitpenthouse.com/roadmap/access/',
-  freeCommunity: 'https://www.skool.com/trading-roadmap-for-busy-women-6128/about',
+  /** The Roadmap opt-in. Opens the Roadmap by itself for women who already signed up on that device. */
+  roadmap: './roadmap.html',
   innerCircle: './inner-circle.html',
   toolkit: './tools.html',
 }

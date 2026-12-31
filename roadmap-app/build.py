@@ -69,6 +69,8 @@ def render(kind):
     for k, (src, dst, mime) in FILES.items():
         url = {'access': dst, 'signup': '/roadmap/access/' + dst, 'preview': ''}[kind] or f'data:{mime};base64,' + base64.b64encode(src.read_bytes()).decode()
         s = s.replace(f'@@{k}@@', url)
+    if kind == 'signup':  # opt-in first: no Skool link in the public page's code; the Roadmap opens after sign-up
+        s = re.sub(r'https://www\.skool\.com/[\w/-]+', '/roadmap/access/', s)
     assert '@@' not in s
     return s
 

@@ -45,7 +45,7 @@ export function Founder() {
 }
 
 const faqs: [string, ReactNode][] = [
-  ['Is the Trading Roadmap really free?', 'Yes. The Roadmap and the Skool community are both free, and you don’t need a card.'],
+  ['Is the Trading Roadmap really free?', 'Yes. The Roadmap and the community are both free, and you don’t need a card.'],
   ['Do I need any trading experience?', 'No. The first lessons start at the very beginning and explain each new word in plain English.'],
   ['Do I need money or a trading account to start?', 'No. You can practice on a demo account, which uses pretend money. Learn first, then decide whether trading real money is right for you.'],
   ['What’s the difference between forex and futures?', 'Forex is trading one currency against another, like the euro and the US dollar. Futures are contracts based on the price of something, like gold or a stock index. The free lessons cover both.'],

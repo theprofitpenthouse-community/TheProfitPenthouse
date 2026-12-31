@@ -1,7 +1,7 @@
 import { BookOpen, CalendarCheck, CandlestickChart, CircleHelp } from 'lucide-react'
 import tool from '../assets/roadmap-tool.webp'
 import { links } from '../config'
-import { AnchorButton, CheckoutButton, Heading, Reveal, Section } from './ui'
+import { CheckoutButton, Heading, Reveal, Section } from './ui'
 
 const inside = [
   { icon: BookOpen, label: '12 short lessons' },
@@ -17,7 +17,7 @@ export function StartHero() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
         <div className="text-center lg:text-left">
           <h1 id="hero-title" className="display-hero text-white">
-            Want to Learn Trading <span className="text-blush">but Have No Idea Where to Start?</span>
+            Want to Learn Trading <span className="foil-text">but Have No Idea Where to Start?</span>
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/80 [text-wrap:pretty] md:text-xl lg:mx-0">
             Learn the foundations of forex and futures with free, beginner-friendly lessons designed for women with real lives. No experience or trading account needed to begin.
@@ -26,28 +26,28 @@ export function StartHero() {
             <CheckoutButton plan="roadmap" label="Get My FREE Trading Roadmap" location="hero" className="w-full" />
             <p className="mt-4 text-white/70">
               Already have access?{' '}
-              <a href={links.access} className="inline-block py-1 font-semibold text-blush underline underline-offset-4 hover:text-white">
+              <a href={links.roadmap} className="inline-block py-1 font-semibold text-blush underline underline-offset-4 hover:text-white">
                 Open your Roadmap
               </a>
             </p>
           </div>
-          <div className="mx-auto mt-8 max-w-xl border-t border-white/10 pt-7 lg:mx-0">
-            <p className="font-semibold text-white">What you get, free:</p>
+          <div className="mx-auto mt-8 max-w-xl border-t border-gold/40 pt-7 lg:mx-0">
+            <p className="font-semibold text-gold">What you get, free:</p>
             <ul className="mt-4 grid gap-x-6 gap-y-3 text-left sm:grid-cols-2">
               {inside.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-3 text-white/85">
-                  <Icon size={20} className="shrink-0 text-blush" aria-hidden />
+                  <Icon size={20} className="foil-icon shrink-0" aria-hidden />
                   {label}
                 </li>
               ))}
             </ul>
             <p className="mt-5 text-left leading-relaxed text-white/70">
-              You can also join our free women-only community on Skool, where you can ask questions and learn alongside other beginners.
+              You can also join our free women-only community, where you can ask questions and learn alongside other beginners.
             </p>
           </div>
         </div>
         <Reveal delay={0.1} className="mx-auto w-full max-w-[17rem] lg:max-w-[19rem]">
-          <div className="overflow-hidden rounded-[2.4rem] border border-white/15 bg-[#17171b] p-2.5 shadow-glow">
+          <div className="foil-ring foil-ring-2 relative rounded-[2.4rem] bg-[#17171b] p-2.5 shadow-[0_0_60px_-12px_rgba(198,166,107,0.55)]">
             <img src={tool} width={624} height={1280} alt="The free Trading Roadmap on a phone, showing 12 lessons and the next lesson to take" className="block h-auto w-full rounded-[1.9rem]" />
           </div>
         </Reveal>
@@ -69,20 +69,18 @@ const steps = [
   },
   {
     title: 'Join the free community',
-    body: 'Request to join our women-only Skool group. Ask questions, share your progress and meet women who are starting too.',
-    cta: 'Request to join free',
-    href: links.freeCommunity,
+    body: 'Your invitation is inside your Roadmap. Ask questions, share your progress and meet women who are starting too.',
   },
 ]
 
 export function FirstSteps() {
   return (
     <Section id="start" labelledBy="steps-title" className="!py-16 md:!py-24">
-      <Heading id="steps-title" title="Your First 3 Steps" sub="No cost and no card needed for any of them." />
+      <Heading id="steps-title" title={<span className="foil-text">Your First 3 Steps</span>} sub="No cost and no card needed for any of them." />
       <ol className="grid gap-5 md:grid-cols-3">
         {steps.map(({ title, body, cta, href }, i) => (
-          <li key={title} className="glass flex flex-col rounded-3xl p-7">
-            <span aria-hidden className="font-display text-5xl leading-none text-blush">{i + 1}</span>
+          <li key={title} className="glass flex flex-col rounded-3xl !border-gold/40 p-7">
+            <span aria-hidden className="foil-text self-start font-display text-6xl leading-none">{i + 1}</span>
             <h3 className="display-sm mt-4 text-white">{title}</h3>
             <p className="mt-3 leading-relaxed text-white/75">{body}</p>
             {href && (
@@ -104,9 +102,8 @@ export function StartCTA() {
         <h2 id="final-title" className="display-lg text-white">
           You Don’t Need to Know Everything. <span className="text-blush">You Just Need a Place to Start.</span>
         </h2>
-        <div className="mx-auto mt-9 flex max-w-md flex-col gap-3">
+        <div className="mx-auto mt-9 max-w-md">
           <CheckoutButton plan="roadmap" label="Get My FREE Trading Roadmap" location="final" className="w-full" />
-          <AnchorButton href={links.freeCommunity} label="Join the Free Community" className="w-full" />
         </div>
       </Reveal>
     </section>

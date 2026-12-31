@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, Brain, ChartCandlestick, Check, ChevronDown, FlaskConical, LayoutDashboard, MessageCircle, MonitorPlay, Sparkles } from 'lucide-react'
+import { ArrowLeft, BookOpen, Brain, ChartCandlestick, Check, ChevronDown, FlaskConical, LayoutDashboard, MessageCircle, MonitorPlay, Sparkles } from 'lucide-react'
 import { Shell } from './components/Shell'
 import { Footer } from './components/Closing'
 import { Curriculum } from './components/Learn'
@@ -26,7 +26,7 @@ const forWho = [
 ]
 
 export default function InnerCirclePage() {
-  const { innerCircle, communityUrl } = siteConfig
+  const { innerCircle } = siteConfig
   const [openFaq, setOpenFaq] = useState<number | null>(null)
 
   const faqs: [string, ReactNode][] = [
@@ -111,14 +111,6 @@ export default function InnerCirclePage() {
                 ))}
               </ul>
               <CheckoutButton plan="waitlist" label="Join the Inner Circle" location="inner_circle_card" className="mt-8 w-full" />
-              {communityUrl && (
-                <p className="mt-5 text-center text-white/70">
-                  Already a member?{' '}
-                  <a href={communityUrl} className="inline-flex items-center gap-1.5 py-1 font-semibold text-gold underline-offset-4 hover:underline">
-                    Go to Skool <ArrowRight size={15} aria-hidden />
-                  </a>
-                </p>
-              )}
             </Reveal>
           </div>
 
