@@ -39,12 +39,8 @@ export function Pricing() {
           <article aria-labelledby="tier-community" className="relative flex flex-col rounded-[2rem] foil-ring foil-ring-2 bg-gradient-to-b from-[#17130d] to-ink p-7 shadow-gold sm:p-10">
             <p className="text-xs font-extrabold uppercase tracking-[0.22em] foil-text">Paid membership</p>
             <h3 id="tier-community" className="display-md mt-3 text-white">The Profit Penthouse Inner Circle</h3>
-            <p className="mt-6 flex items-baseline gap-2">
-              <span className="font-display text-[3.25rem] leading-none tracking-[0.02em] foil-text sm:text-[4rem]">$67</span>
-              <span className="text-base font-semibold text-white/60">/ month</span>
-            </p>
-            <p className="mt-2 text-sm text-white/50">Cancel anytime in Skool. Live sessions begin February 7, 2027.</p>
             <p className="mt-5 leading-relaxed text-white/75">One membership with everything inside, for both forex and futures.</p>
+            <p className="mt-2 text-sm text-white/60">Live sessions begin February 7, 2027.</p>
             <ul className="mt-7 space-y-3">
               {includes.map((f) => (
                 <li key={f} className="flex gap-3 text-white/85">

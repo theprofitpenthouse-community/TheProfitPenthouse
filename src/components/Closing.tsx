@@ -49,7 +49,7 @@ const faqs: [string, ReactNode][] = [
   ['Do I need any trading experience?', 'No. The first lessons start at the very beginning and explain each new word in plain English.'],
   ['Do I need money or a trading account to start?', 'No. You can practice on a demo account, which uses pretend money. Learn first, then decide whether trading real money is right for you.'],
   ['What’s the difference between forex and futures?', 'Forex is trading one currency against another, like the euro and the US dollar. Futures are contracts based on the price of something, like gold or a stock index. The free lessons cover both.'],
-  ['What do I get if I pay for the Inner Circle?', 'The Inner Circle is $67 a month. It adds the Penthouse Suite, full self-paced lessons, workbooks, live Q&A, webinars with replays, guided chart analysis and live backtesting. You can cancel in Skool.'],
+  ['What do I get if I pay for the Inner Circle?', 'The Inner Circle is our paid membership. It adds the Penthouse Suite, full self-paced lessons, workbooks, live Q&A, webinars with replays, guided chart analysis and live backtesting.'],
   [
     'Can men join this community?',
     <>
