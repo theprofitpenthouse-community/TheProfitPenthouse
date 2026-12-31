@@ -7,7 +7,7 @@ import { siteConfig } from './config'
 import { KitForm } from './components/KitForm'
 
 /**
- * PRIVATE founding member invite page (founding.html). Send it by email only.
+ * Inner Circle join page (live as join.html). Open to all women, so no invitation wording.
  * Not linked anywhere on the site, marked noindex/nofollow so search engines skip it.
  * Visitors enter first name + email (sent to Kit) and are then redirected to the Skool join page.
  */
@@ -29,7 +29,7 @@ export default function FoundingInvitePage() {
             <Lock size={13} aria-hidden /> Women-only membership
           </p>
           <h1 id="top" className="display-xl mt-6 text-white">
-            You’re Invited to the <span className="foil-text">Inner Circle.</span>
+            Join the <span className="foil-text">Inner Circle.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/75 [text-wrap:pretty]">
             The doors to The Profit Penthouse Inner Circle are open. One membership gives you the lessons, the tools, live education and a community of women learning alongside you.
@@ -56,10 +56,10 @@ export default function FoundingInvitePage() {
             </ul>
 
             <div className="mt-9">
-              <p className="mb-4 text-center text-sm font-semibold text-white/80">Enter your name and email to accept your invitation.</p>
+              <p className="mb-4 text-center text-sm font-semibold text-white/80">Enter your name and email to get started.</p>
               <KitForm
                 formId={formId}
-                button="Accept My Invitation"
+                button="Join the Inner Circle"
                 success="Taking you to Skool to set up your membership…"
                 location="founding_invite"
                 redirectTo={join}

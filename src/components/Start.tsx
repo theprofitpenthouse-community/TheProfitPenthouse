@@ -69,7 +69,7 @@ const steps = [
   },
   {
     title: 'Join the free community',
-    body: 'Your invitation is inside your Roadmap. Ask questions, share your progress and meet women who are starting too.',
+    body: 'Request to join from inside your Roadmap. Ask questions, share your progress and meet women who are starting too.',
   },
 ]
 
