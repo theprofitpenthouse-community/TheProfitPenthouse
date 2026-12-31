@@ -50,7 +50,7 @@ export function Pricing() {
               ))}
             </ul>
             <div className="pt-9">
-              <AnchorButton href={links.innerCircle} label="Explore the Inner Circle" className="w-full" />
+              <AnchorButton href={links.innerCircle} label="Get Earlybird Access" className="w-full" />
             </div>
           </article>
         </Reveal>
