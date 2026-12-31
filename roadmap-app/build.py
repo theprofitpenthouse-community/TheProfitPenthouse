@@ -18,7 +18,7 @@ LINKS = {
     'CCTP': 'https://cctrendpro.com/ref/theprofitpenthouse',
     'YOUTUBE': 'https://youtube.com/playlist?list=PLEnKG8lRvnT4&amp;si=kISBC-LisIyg33ED',
     'TV': 'https://www.tradingview.com/pricing/?share_your_love=TheFXQueen&amp;mobileapp=true',
-    'EBOOK': 'https://drive.google.com/file/d/1p4inX6MqAYpmJZY-x2xfYtgGaYGCN5uz/view?usp=drivesdk',
+    'EBOOK': 'https://theprofitpenthouse.com/roadmap/downloads/beginner-trading-roadmap-ebook.pdf',
 }
 BOOKS = [
     ('Trading in the Zone', 'Mark Douglas. For mindset and thinking in probabilities.', 'https://www.amazon.com/dp/0735201447?tag=laquoniahende-20'),
