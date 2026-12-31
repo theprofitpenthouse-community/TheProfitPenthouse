@@ -8,7 +8,7 @@ self.addEventListener('fetch', (e) => {
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return
   if (request.mode === 'navigate') {
     // Newest page when online, saved copy when offline.
-    e.respondWith(fetch(request).then((res) => {
+    e.respondWith(fetch(request, { cache: 'no-cache' }).then((res) => {
       if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(CACHE).then((c) => c.put('./', copy))) }
       return res
     }).catch(() => caches.match('./')))
