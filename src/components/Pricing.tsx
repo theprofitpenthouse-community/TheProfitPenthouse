@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Check } from 'lucide-react'
 import { AnchorButton, Heading, Reveal } from './ui'
-import { destination, links } from '../config'
+import { links } from '../config'
 import { track } from '../lib/analytics'
 
 export const includes = [
@@ -55,12 +55,6 @@ export function Pricing() {
             </ul>
             <div className="pt-9">
               <AnchorButton href={links.innerCircle} label="Explore the Inner Circle" className="w-full" />
-              <p className="mt-4 text-center text-white/65">
-                Ready now?{' '}
-                <a href={destination('waitlist')} onClick={() => track('waitlist_cta_click', { location: 'pricing_card' })} className="inline-block py-1 font-semibold text-blush underline underline-offset-4 hover:text-white">
-                  Join the Inner Circle
-                </a>
-              </p>
             </div>
           </article>
         </Reveal>
