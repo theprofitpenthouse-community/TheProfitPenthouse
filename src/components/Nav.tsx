@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Lock, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { CheckoutButton } from './ui'
 import { isRoadmapConnected } from '../config'
 
-const links = [
-  { href: './#membership', label: 'Membership' },
-  { href: './#curriculum', label: 'Curriculum' },
-  { href: './#founder', label: 'Founder' },
-  { href: './#faq', label: 'FAQ' },
+const menu = [
+  { href: './roadmap.html', label: 'Free Roadmap' },
+  { href: './inner-circle.html', label: 'Inner Circle' },
+  { href: './#founder', label: 'About' },
 ]
 
 export function Logo() {
@@ -41,10 +40,10 @@ export function Nav() {
         aria-label="Main"
         className={`transition-colors duration-300 ${scrolled || open ? 'border-b border-white/10 bg-ink/85 backdrop-blur-xl' : 'bg-transparent'}`}
       >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-end gap-4 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr]">
           <span className="hidden lg:block" aria-hidden />
           <ul className="hidden items-center gap-7 lg:flex">
-            {links.map((l) => (
+            {menu.map((l) => (
               <li key={l.href}>
                 <a href={l.href} className="text-sm font-semibold text-white/75 transition hover:text-blush">
                   {l.label}
@@ -52,8 +51,8 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <div className="hidden justify-self-end lg:block">
-            <CheckoutButton plan="roadmap" label="Free Roadmap" location="nav" className="!min-h-[44px] !px-5 !py-2.5 !text-xs" />
+          <div className="justify-self-end">
+            <CheckoutButton plan="roadmap" label="Get Started Free" location="nav" className="!min-h-[44px] !px-5 !py-2.5 !text-xs" />
           </div>
           <button
             className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/10 lg:hidden"
@@ -68,27 +67,14 @@ export function Nav() {
         {open && (
           <div id="mobile-menu" className="border-t border-white/10 px-5 pb-6 lg:hidden">
             <ul className="flex flex-col py-2">
-              {links.map((l) => (
+              {menu.map((l) => (
                 <li key={l.href}>
                   <a href={l.href} onClick={() => setOpen(false)} className="block py-3.5 text-lg font-semibold text-white/85 hover:text-blush">
                     {l.label}
                   </a>
                 </li>
               ))}
-              {/* Hamburger menu only — not shown in the desktop bar or anywhere on the landing page */}
-              <li>
-                <a href="./inner-circle.html" onClick={() => setOpen(false)} className="flex items-center gap-2 py-3.5 text-lg font-semibold text-white/85 hover:text-blush">
-                  Inner Circle
-                  <span className="relative inline-flex items-center gap-1 rounded-full foil-ring px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em]">
-                    <Lock size={10} className="foil-icon" aria-hidden /> <span className="foil-text">Members</span>
-                  </span>
-                </a>
-              </li>
             </ul>
-            <div className="flex flex-col gap-3">
-              <CheckoutButton plan="roadmap" label="Get My Free Trading Roadmap" location="mobile_menu" className="w-full" />
-              <CheckoutButton plan="waitlist" label="Join The Profit Penthouse Community" variant="secondary" location="mobile_menu" className="w-full" />
-            </div>
           </div>
         )}
       </nav>

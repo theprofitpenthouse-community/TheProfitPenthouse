@@ -70,7 +70,7 @@ export const siteConfig = {
 
   /** Members-only Inner Circle upgrade page (inner-circle.html). Not linked from the public site. */
   innerCircle: {
-    status: 'Opening March 2027', // set to '' to hide
+    status: 'Live sessions begin February 7, 2027', // set to '' to hide
     foundingPrice: 67,
     regularPrice: 97,
     foundingSeats: 25,
@@ -159,11 +159,20 @@ export const siteConfig = {
   },
 }
 
+/** Fixed destinations used on the homepage. */
+export const links = {
+  /** Opens the Roadmap directly, for women who already signed up. */
+  access: 'https://theprofitpenthouse.com/roadmap/access/',
+  freeCommunity: 'https://www.skool.com/trading-roadmap-for-busy-women-6128/about',
+  innerCircle: './inner-circle.html',
+  toolkit: './tools.html',
+}
+
 export type PlanId = 'roadmap' | 'waitlist' | 'community' | 'innerCircle'
 
 /** Where each button goes ('' = not set up yet → the button shows a setup note instead of a broken link). */
 export const destination = (plan: PlanId) =>
-  (plan === 'roadmap' ? './roadmap.html' : plan === 'waitlist' ? './founding.html' : siteConfig.checkout[plan]).trim()
+  (plan === 'roadmap' ? './roadmap.html' : plan === 'waitlist' ? './join.html' : siteConfig.checkout[plan]).trim()
 
 /** True once the ThriveCart roadmap embed is configured. */
 export const isRoadmapConnected = () => siteConfig.forms.kitFormId.trim() !== '' || siteConfig.forms.roadmap.trim() !== '' || siteConfig.thrivecart.embeddable.trim() !== ''

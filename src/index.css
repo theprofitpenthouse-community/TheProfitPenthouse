@@ -103,13 +103,14 @@
 
   /* ── Display type scale: American Captain ──
      One scale, fluid between 360px phones and desktop. */
-  .display-xl, .display-lg, .display-md, .display-sm {
+  .display-hero, .display-xl, .display-lg, .display-md, .display-sm {
     font-family: 'American Captain', 'American Captain Fallback', Impact, 'Arial Narrow', sans-serif;
     font-weight: 400;
     text-transform: uppercase;
     text-wrap: balance;
     overflow-wrap: break-word;
   }
+  .display-hero { font-size: clamp(2.55rem, 9.4vw, 4.6rem); line-height: 0.98; letter-spacing: 0.012em; }
   .display-xl { font-size: clamp(3.1rem, 10.5vw, 6rem); line-height: 0.95; letter-spacing: 0.012em; }
   .display-lg { font-size: clamp(2.4rem, 7vw, 4rem);   line-height: 1;    letter-spacing: 0.018em; }
   .display-md { font-size: clamp(1.75rem, 4.4vw, 2.4rem); line-height: 1.04; letter-spacing: 0.025em; }

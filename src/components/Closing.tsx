@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { ChevronDown, Globe, Mail } from 'lucide-react'
-import { AnchorButton, CheckoutButton, Heading, Reveal, Section } from './ui'
+import { AnchorButton, Heading, Reveal, Section } from './ui'
 import { Logo } from './Nav'
 import { siteConfig } from '../config'
 import { track } from '../lib/analytics'
@@ -30,13 +30,9 @@ export function Founder() {
           <p className="text-xs font-bold uppercase tracking-[0.22em] foil-text">Meet your founder</p>
           <h2 id="founder-title" className="display-lg mt-4 text-white">Hey Girl, I’m Shantae.</h2>
           <div className="mt-7 space-y-5 text-lg leading-relaxed text-white/75">
-            <p>I’m a funded futures and forex trader, and my journey into the markets didn’t come with a shortcut.</p>
-            <p>After spending a decade in network marketing, I shifted my focus toward learning how financial markets work. I spent years studying, watching tutorials, making expensive mistakes, and learning why discipline matters just as much as strategy.</p>
-            <p>I know what it’s like to try to figure everything out on your own while balancing work and real life.</p>
-            <p className="font-semibold text-white">That’s why I created The Profit Penthouse.</p>
-            <p>I wanted to build the kind of educational space I wish I’d had when I started — one where women could learn the language of the markets, develop their skills, ask questions, and grow without feeling intimidated.</p>
-            <p>I’m not here to promise you overnight success.</p>
-            <p className="text-white">I’m here to help you approach trading education with more structure, intention, and discipline.</p>
+            <p>I’m a self-taught forex and futures trader. I spent years watching tutorials, making expensive mistakes and learning why discipline matters just as much as strategy.</p>
+            <p>I know what it’s like to figure it all out on your own while balancing work and real life. That’s why I created The Profit Penthouse: a place where women can start with the basics, ask questions and grow without feeling intimidated.</p>
+            <p className="font-semibold text-white">I won’t promise you overnight success. I’ll help you learn with structure and discipline.</p>
           </div>
           <div className="mt-8">
             <p className="script-accent text-6xl text-blush sm:text-7xl">Shantae</p>
@@ -49,6 +45,11 @@ export function Founder() {
 }
 
 const faqs: [string, ReactNode][] = [
+  ['Is the Trading Roadmap really free?', 'Yes. The Roadmap and the Skool community are both free, and you don’t need a card.'],
+  ['Do I need any trading experience?', 'No. The first lessons start at the very beginning and explain each new word in plain English.'],
+  ['Do I need money or a trading account to start?', 'No. You can practice on a demo account, which uses pretend money. Learn first, then decide whether trading real money is right for you.'],
+  ['What’s the difference between forex and futures?', 'Forex is trading one currency against another, like the euro and the US dollar. Futures are contracts based on the price of something, like gold or a stock index. The free lessons cover both.'],
+  ['What do I get if I pay for the Inner Circle?', 'The Inner Circle is $67 a month. It adds the Penthouse Suite, full self-paced lessons, workbooks, live Q&A, webinars with replays, guided chart analysis and live backtesting. You can cancel in Skool.'],
   [
     'Can men join this community?',
     <>
@@ -58,19 +59,20 @@ const faqs: [string, ReactNode][] = [
       </a>.
     </>,
   ],
-  ['Is The Profit Penthouse beginner-friendly?', 'Yes. The Profit Penthouse Community includes a Beginner path for women who are completely new to futures and forex, and a Rebuild path for women who have traded before but need to reset their foundation.'],
-  ['Do I need money to start trading?', 'No trading account is required to begin learning. Members can study charts and practice using simulation tools before deciding whether to risk real capital.'],
-  ['Do you teach futures or forex?', 'Both. The curriculum covers concepts relevant to futures and forex, while explaining important differences between the two markets.'],
-  ['Will I receive trade signals?', 'No. The Profit Penthouse focuses on education, market understanding, independent decision-making, and risk management. If you specifically want a signal service, there’s a third-party option on our Trading Toolkit page.'],
-  ['Can I cancel my membership?', 'Memberships are billed monthly and can be canceled according to the checkout platform’s subscription terms. Full billing and cancellation details are shown at checkout and in our Refund/Cancellation Policy.'],
-  ['Will this make me a profitable trader?', 'Trading involves substantial risk. Education can help members develop knowledge and skills, but no specific trading results, profits, or funded-account outcomes are guaranteed.'],
+  [
+    'Will I get trade signals or a guaranteed profit?',
+    <>
+      No. We teach you to read the charts and make your own decisions. Trading involves substantial risk, and no results are guaranteed. If you want a signal service, there’s a third-party option on our{' '}
+      <a href="./tools.html" className="font-semibold text-blush underline underline-offset-4 hover:text-gold">Trading Toolkit page</a>.
+    </>,
+  ],
 ]
 
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(null)
   return (
     <Section id="faq" labelledBy="faq-title">
-      <Heading id="faq-title" title="Questions, Answered." />
+      <Heading id="faq-title" title="Beginner Questions, Answered." />
       <div className="mx-auto max-w-3xl divide-y divide-white/10 rounded-3xl border border-white/10 bg-white/[0.02]">
         {faqs.map(([q, a], i) => {
           const isOpen = open === i
@@ -100,27 +102,6 @@ export function FAQ() {
         })}
       </div>
     </Section>
-  )
-}
-
-export function FinalCTA() {
-  return (
-    <section aria-labelledby="final-title" className="relative overflow-hidden bg-ink px-5 py-24 sm:px-8 md:py-32">
-      <Reveal className="relative mx-auto max-w-4xl text-center">
-        <h2 id="final-title" className="display-lg foil-text">
-          Your Next Chapter Starts With Understanding the Charts.
-        </h2>
-        <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/75">You don’t need to know everything before you begin.</p>
-        <p className="mx-auto mt-2 max-w-xl text-lg leading-relaxed text-white/75">
-          You just need a place to start, a structured learning path, and the willingness to keep showing up.
-        </p>
-        <div className="mx-auto mt-10 flex w-full flex-col items-stretch justify-center gap-3 sm:mx-auto sm:max-w-md lg:w-max lg:max-w-none lg:flex-row lg:items-center lg:[&>*]:whitespace-nowrap">
-          <CheckoutButton plan="roadmap" label="Get My Free Trading Roadmap" location="final" />
-          <CheckoutButton plan="waitlist" label="Join The Profit Penthouse Community" variant="secondary" location="final" />
-        </div>
-        <p className="mt-12 text-2xl font-semibold leading-snug text-blush [text-wrap:balance] sm:text-3xl">Your seat at The Profit Penthouse is waiting.</p>
-      </Reveal>
-    </section>
   )
 }
 
@@ -168,7 +149,8 @@ export function Footer({ affiliateDisclosure = false }: { home?: string; affilia
           <nav aria-label="Footer">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/40">Explore</p>
             <ul className="mt-4 space-y-2.5 text-sm text-blush">
-              <li><a href="./#membership" className="hover:text-gold">Membership</a></li>
+              <li><a href="./roadmap.html" className="hover:text-gold">Free Roadmap</a></li>
+              <li><a href="./inner-circle.html" className="hover:text-gold">Inner Circle</a></li>
               <li><a href="./#founder" className="hover:text-gold">About</a></li>
               <li><a href="./tools.html" className="hover:text-gold">Trading Toolkit</a></li>
               <li><a href="./#faq" className="hover:text-gold">FAQ</a></li>

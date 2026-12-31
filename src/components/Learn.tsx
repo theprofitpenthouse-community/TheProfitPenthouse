@@ -4,7 +4,7 @@ import { Heading, Reveal, Section } from './ui'
 
 const modules = [
   { icon: BookOpen, title: 'Trading Foundations', short: 'Futures vs. forex, terminology, sessions and platforms.', topics: ['Futures vs. forex', 'Core terminology', 'Market sessions', 'Charting platforms'] },
-  { icon: Layers, title: 'Market Structure', short: 'Trends, swing highs and lows, BOS and CHoCH.', topics: ['Trends', 'Swing highs & lows', 'Break of structure (BOS)', 'Change of character (CHoCH)'] },
+  { icon: Layers, title: 'Market Structure', short: 'Trends, swing highs and lows, and how direction changes.', topics: ['Trends', 'Swing highs & lows', 'Break of structure (BOS)', 'Change of character (CHoCH)'] },
   { icon: ChartCandlestick, title: 'Price Action', short: 'Candlesticks, support/resistance, supply and demand.', topics: ['Reading candlesticks', 'Support & resistance', 'Supply & demand zones'] },
   { icon: Droplets, title: 'Liquidity & Technical Tools', short: 'Liquidity concepts, Fibonacci and fair value gaps.', topics: ['Liquidity concepts', 'Fibonacci', 'Fair value gaps'] },
   { icon: ShieldCheck, title: 'Risk Management', short: 'Position sizing, stop losses and risk-to-reward.', topics: ['Position sizing', 'Stop-loss placement', 'Risk-to-reward'] },
@@ -23,7 +23,7 @@ export function Curriculum() {
         sub="Eight core modules, in order. Tap any module to see what’s inside."
       />
       <div className="mb-8 flex flex-wrap justify-center gap-3 text-xs font-bold uppercase tracking-wider">
-        <span className="relative inline-flex items-center gap-2 rounded-full foil-ring px-3 py-1.5 text-blush"><BookOpen size={14} aria-hidden /> What’s included in Community membership</span>
+        <span className="relative inline-flex items-center gap-2 rounded-full foil-ring px-3 py-1.5 text-blush"><BookOpen size={14} aria-hidden /> Included in your membership</span>
               </div>
       <ol className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {modules.map(({ icon: Icon, title, short, topics }, i) => {
@@ -70,7 +70,7 @@ function PathsRow() {
   return (
     <div className="mt-14">
       <Reveal className="mb-6 text-center">
-        <h3 className="display-sm text-blush">Two ways in. Both included in your Community membership.</h3>
+        <h3 className="display-sm text-blush">Two learning paths. Both included in your membership.</h3>
       </Reveal>
       <div className="grid gap-4 md:grid-cols-2">
         {paths.map(({ icon: Icon, tag, name, quote, body }, i) => (

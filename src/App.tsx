@@ -1,26 +1,32 @@
+import { useEffect } from 'react'
 import { Nav } from './components/Nav'
-import { Hero } from './components/Hero'
-import { Intro, Problem } from './components/Story'
+import { FirstSteps, StartCTA, StartHero } from './components/Start'
 import { Pricing } from './components/Pricing'
-import { Curriculum } from './components/Learn'
-import { FAQ, FinalCTA, Footer, Founder } from './components/Closing'
+import { FAQ, Footer, Founder } from './components/Closing'
 import { Shell } from './components/Shell'
 
-// One-page funnel: Attention → Problem → Solution → What you learn → The Community (waitlist) → Founder → FAQ → Join
-// The free roadmap (roadmap.html) and the Community waitlist signup (waitlist.html) each have their own page.
+// Homepage for complete beginners: free Roadmap → first 3 steps → paid Inner Circle → founder → FAQ → free Roadmap.
+// The eight-module curriculum lives on inner-circle.html.
 export default function App() {
+  // The page renders after load, so links from other pages (./#founder) need a hand. #curriculum is an older link.
+  useEffect(() => {
+    const id = location.hash.slice(1)
+    if (!id) return
+    const go = () => document.getElementById(id === 'curriculum' ? 'membership' : id)?.scrollIntoView({ behavior: 'instant' })
+    go()
+    document.fonts?.ready.then(go)
+  }, [])
+
   return (
     <Shell>
       <Nav />
       <main id="main">
-        <Hero />
-        <Problem />
-        <Intro />
-        <Curriculum />
+        <StartHero />
+        <FirstSteps />
         <Pricing />
         <Founder />
         <FAQ />
-        <FinalCTA />
+        <StartCTA />
       </main>
       <Footer />
     </Shell>
