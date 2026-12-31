@@ -62,7 +62,7 @@ export const siteConfig = {
 
   /** Skool links. */
   checkout: {
-    /** Public join link for The Profit Penthouse Community ($19/mo) — your Skool About page. */
+    /** Public join link for The Profit Penthouse Community ($67/mo) — your Skool About page. */
     community: 'https://www.skool.com/the-profit-penthouse-6394/about',
     /** Not used right now — members upgrade to the Inner Circle from inside Skool. */
     innerCircle: '',
@@ -75,7 +75,7 @@ export const siteConfig = {
     regularPrice: 97,
     foundingSeats: 25,
     /**
-     * Flip to true ONLY after you've confirmed in Skool that upgrading replaces the $19
+     * Flip to true ONLY after you've confirmed in Skool that upgrading replaces the old
      * subscription (no double billing). Until then the page doesn't make that promise.
      */
     billingConfirmed: false,

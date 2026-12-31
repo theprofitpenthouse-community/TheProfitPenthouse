@@ -26,25 +26,25 @@ export default function FoundingInvitePage() {
       <main id="main" className="px-5 pb-24 pt-12 sm:px-8 md:pt-16">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="inline-flex items-center gap-2 rounded-full border border-blush/40 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-blush">
-            <Lock size={13} aria-hidden /> Founding membership
+            <Lock size={13} aria-hidden /> Women-only membership
           </p>
           <h1 id="top" className="display-xl mt-6 text-white">
-            You’re Invited to Be a <span className="foil-text">Founding Member.</span>
+            You’re Invited to the <span className="foil-text">Inner Circle.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/75 [text-wrap:pretty]">
-            The doors to The Profit Penthouse Community are open, and the women who join now are my founding members: the first ones in, helping shape what this becomes.
+            The doors to The Profit Penthouse Inner Circle are open. One membership gives you the lessons, the tools, live education and a community of women learning alongside you.
           </p>
         </Reveal>
 
         <Reveal delay={0.08} className="mx-auto mt-14 max-w-xl">
           <div className="relative rounded-[2rem] foil-ring foil-ring-2 bg-gradient-to-b from-[#17130d] to-ink p-7 shadow-gold sm:p-10">
-            <p className="text-xs font-extrabold uppercase tracking-[0.22em] foil-text">Founding Membership</p>
-            <h2 className="display-md mt-3 text-white">The Profit Penthouse Community</h2>
+            <p className="text-xs font-extrabold uppercase tracking-[0.22em] foil-text">Membership</p>
+            <h2 className="display-md mt-3 text-white">The Profit Penthouse Inner Circle</h2>
             <p className="mt-5 flex items-baseline gap-2">
-              <span className="font-display text-[3.5rem] leading-none tracking-[0.02em] text-white">$19</span>
+              <span className="font-display text-[3.5rem] leading-none tracking-[0.02em] text-white">$67</span>
               <span className="text-base font-semibold text-white/60">/ month</span>
             </p>
-            <p className="mt-1 text-sm text-white/50">Monthly subscription · Billed through Skool</p>
+            <p className="mt-1 text-sm text-white/50">Billed monthly through Skool · Live sessions begin February 7, 2027</p>
 
             <ul className="mt-7 space-y-3">
               {includes.map((item) => (
@@ -66,7 +66,7 @@ export default function FoundingInvitePage() {
               />
             </div>
             <p className="mt-4 text-center text-xs leading-relaxed text-white/50">
-              After you submit, you’ll go to Skool to join and set up your membership. Self-paced education only. No trade signals or personalized investment advice.
+              After you submit, you’ll go to Skool to join and set up your membership. Education only. No trade signals or personalized investment advice.
             </p>
           </div>
         </Reveal>
