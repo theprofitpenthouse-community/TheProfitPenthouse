@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import { CheckoutButton } from './ui'
 import { isRoadmapConnected } from '../config'
 
 const menu = [
@@ -40,8 +39,7 @@ export function Nav() {
         aria-label="Main"
         className={`transition-colors duration-300 ${scrolled || open ? 'border-b border-white/10 bg-ink/85 backdrop-blur-xl' : 'bg-transparent'}`}
       >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-          <span className="hidden lg:block" aria-hidden />
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-end px-5 sm:px-8 lg:justify-center">
           <ul className="hidden items-center gap-7 lg:flex">
             {menu.map((l) => (
               <li key={l.href}>
@@ -51,9 +49,6 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <div className="justify-self-end">
-            <CheckoutButton plan="roadmap" label="Get Started Free" location="nav" className="!min-h-[44px] !px-5 !py-2.5 !text-xs" />
-          </div>
           <button
             className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/10 lg:hidden"
             aria-expanded={open}
