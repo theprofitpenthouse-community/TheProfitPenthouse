@@ -4,16 +4,11 @@ import { CheckoutButton, Heading, Reveal } from './ui'
 import { track } from '../lib/analytics'
 
 export const includes = [
-  'Self-paced forex and futures trading education',
-  'Beginner and Rebuild learning paths',
-  'Market structure, supply and demand lessons',
-  'Risk management and trading psychology',
-  'The Penthouse Suite trading tool',
-  'Workbooks, charting exercises and resources',
-  'Live group Q&A to get your questions answered',
-  'Live educational webinars and replays',
-  'Guided forex and futures chart analysis',
-  'Live backtesting workshops',
+  'The Penthouse Suite: trading dashboard, journal, risk calculator and analysis tools',
+  'Self-paced beginner-friendly lessons',
+  'Workbooks and charting exercises',
+  'Live Q&A, webinars and replays',
+  'Guided chart analysis and live backtesting',
   'Women-only community and accountability',
 ]
 
