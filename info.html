@@ -1,245 +1,161 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Profit Penthouse | Peace &amp; Profits</title>
-<meta name="description" content="A women-only forex and futures trading education and accountability community. Start with the free trading roadmap, watch free lessons, or join as a beta member.">
-<link rel="canonical" href="https://theprofitpenthouse.com/info">
-<meta name="robots" content="index, follow">
+<title>The Profit Penthouse | Free 2027 Trading Roadmap</title>
+<meta name="description" content="Start with the free 2027 Trading Roadmap: 12 short beginner lessons and a study plan built around your week. From Shantae and The Profit Penthouse.">
 <meta name="theme-color" content="#0b0b0f">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-<!-- Social sharing -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="The Profit Penthouse">
-<meta property="og:title" content="The Profit Penthouse | Peace &amp; Profits">
-<meta property="og:description" content="A women-only forex and futures trading education and accountability community. Free roadmap, free lessons and beta membership now open.">
+<link rel="canonical" href="https://theprofitpenthouse.com/info">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="The Profit Penthouse">
 <meta property="og:url" content="https://theprofitpenthouse.com/info">
-<meta property="og:image" content="https://theprofitpenthouse.com/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Profit Penthouse | Peace &amp; Profits">
-<meta name="twitter:description" content="A women-only forex and futures trading education and accountability community.">
-<meta name="twitter:image" content="https://theprofitpenthouse.com/og-image.jpg">
-
+<meta property="og:title" content="Get Your Free 2027 Trading Roadmap"><meta property="og:description" content="12 short beginner lessons and a study plan built around your week.">
+<meta property="og:image" content="https://theprofitpenthouse.com/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
 <style>
-@font-face{font-family:"American Captain";src:url(/assets/american-captain-BvueeVOK.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Brother Signature";src:url(/assets/brother-signature-DvYnOzGS.woff2) format("woff2");font-display:swap}
-:root{
-  --bg:#0b0b0f; --surface:#141418; --surface-2:#1b1b21; --line:#2b2b33;
-  --text:#ffffff; --muted:#b9b3b7;
-  --pink:#f3a6c8; --pink-deep:#e754a6; --gold:#d9b76e;
-  --display:"American Captain",Impact,"Arial Narrow",sans-serif;
-  --script:"Brother Signature","Snell Roundhand","Apple Chancery",cursive;
-  --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;color:var(--text);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased;
-  background:radial-gradient(90% 45% at 50% 0%,rgba(243,166,200,.14) 0%,rgba(11,11,15,0) 70%),var(--bg)}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:12px}
-.wrap{max-width:520px;margin:0 auto;padding:40px 20px calc(40px + env(safe-area-inset-bottom))}
-
-/* Header */
-.hero{text-align:center;animation:rise .7s ease both}
-.photo{width:112px;height:112px;margin:0 auto;border-radius:50%;padding:3px;background:linear-gradient(140deg,var(--pink),var(--gold) 55%,var(--pink-deep))}
-.photo-inner{width:100%;height:100%;border-radius:50%;background:var(--surface);display:grid;place-items:center;overflow:hidden}
-.photo-inner img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.45);transform-origin:50% 12%;display:block}
-.photo-inner .mono{font-family:var(--display);font-size:2.1rem;letter-spacing:.08em;color:var(--pink)}
-h1{font-family:var(--display);font-weight:400;font-size:2.1rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.1;margin:20px 0 6px}
-.role{margin:0 auto;max-width:100%;color:var(--gold);font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;font-weight:600;white-space:nowrap}
-.bio{margin:16px auto 0;color:var(--muted);font-size:.97rem;max-width:44ch}
-.status{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:9px 16px;border:1px solid var(--line);border-radius:22px;text-align:left;background:rgba(20,20,24,.7);font-size:.8rem;color:var(--text)}
-.status b{font-weight:600;color:var(--pink)}
-.dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 0 rgba(243,166,200,.6);animation:pulse 2.2s infinite}
-
-/* Link cards */
-.cards{display:grid;gap:14px;margin:30px 0 0;padding:0;list-style:none}
-.card{display:block;text-decoration:none;position:relative;padding:20px 20px 18px;background:var(--surface);border:1px solid var(--line);border-radius:22px;transition:transform .2s ease,border-color .2s ease,background .2s ease;animation:rise .7s ease both}
-.cards li:nth-child(1) .card{animation-delay:.08s}.cards li:nth-child(2) .card{animation-delay:.16s}.cards li:nth-child(3) .card{animation-delay:.24s}
-.card:hover{transform:translateY(-2px);border-color:rgba(243,166,200,.6);background:var(--surface-2)}
-.card:active{transform:scale(.99)}
-.card-top{display:flex;align-items:center;gap:14px}
-.ico{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(243,166,200,.1);color:var(--pink)}
-.ico svg{width:22px;height:22px}
-.card h2{margin:0;font-family:var(--display);font-weight:400;font-size:1.35rem;letter-spacing:.05em;text-transform:uppercase;line-height:1.15}
-.tag{display:inline-block;margin-top:4px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}
-.card p{margin:14px 0 16px;color:var(--muted);font-size:.93rem}
-.cta{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 4px 0 0;font-weight:700;font-size:.92rem;color:var(--pink)}
-.cta .arrow{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,166,200,.45);transition:transform .2s,background .2s}
-.card:hover .arrow{transform:translateX(3px);background:rgba(243,166,200,.12)}
-.arrow svg{width:16px;height:16px}
-/* Primary offer */
-.card.primary{background:linear-gradient(160deg,#241820 0%,#16121a 60%);border-color:rgba(243,166,200,.55);box-shadow:0 10px 36px -14px rgba(231,84,166,.45)}
-.card.primary .ico{background:linear-gradient(140deg,var(--pink),var(--pink-deep));color:#0b0b0f}
-.card.primary .cta{color:#0b0b0f;background:linear-gradient(120deg,var(--pink),var(--pink-deep));border-radius:14px;padding:0 6px 0 18px}
-.card.primary .cta .arrow{border-color:rgba(11,11,15,.35);background:rgba(255,255,255,.2)}
-
-/* FAQ */
-.section-title{font-family:var(--display);font-weight:400;font-size:1.4rem;letter-spacing:.07em;text-transform:uppercase;text-align:center;margin:52px 0 6px}
-.section-sub{text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 20px}
-.faq{display:grid;gap:10px}
-details{background:var(--surface);border:1px solid var(--line);border-radius:18px;transition:border-color .2s}
-details[open]{border-color:rgba(243,166,200,.4)}
-summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:14px 18px;font-weight:600;font-size:.96rem}
-summary::-webkit-details-marker{display:none}
-summary .pm{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(243,166,200,.45);position:relative;transition:transform .25s}
-summary .pm::before,summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--pink);transform:translate(-50%,-50%)}
-summary .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:opacity .2s}
-details[open] .pm{transform:rotate(180deg)}
-details[open] .pm::after{opacity:0}
-.ans{padding:0 18px 18px;color:var(--muted);font-size:.93rem;animation:fade .3s ease}
-.ans p{margin:0 0 12px}.ans p:last-child{margin-bottom:0}
-.ans a.inline{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--pink);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(243,166,200,.4)}
-.ans a.inline:hover{border-bottom-color:var(--pink)}
-
-/* Footer */
-footer{margin-top:52px;text-align:center}
-.social{display:flex;justify-content:center;gap:14px;margin:0 0 22px;padding:0;list-style:none}
-.social a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--text);transition:border-color .2s,color .2s,transform .2s}
-.social a:hover{border-color:var(--pink);color:var(--pink);transform:translateY(-2px)}
-.social svg{width:21px;height:21px}
-.signature{font-family:var(--script);font-size:2.6rem;line-height:1.1;margin:0 0 4px;color:var(--pink)}
-.copy{margin:0 0 16px;color:var(--muted);font-size:.78rem}
-.disclaimer{margin:0 auto;max-width:46ch;color:#8f898d;font-size:.72rem;line-height:1.6}
-
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(243,166,200,.55)}70%{box-shadow:0 0 0 9px rgba(243,166,200,0)}100%{box-shadow:0 0 0 0 rgba(243,166,200,0)}}
-@media (min-width:700px){.wrap{padding-top:64px}h1{font-size:2.5rem}}
-@media (max-width:360px){.role{font-size:.56rem;letter-spacing:.05em}}
+@font-face{font-family:Manrope;src:url(roadmap/access/fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"American Captain";src:url(roadmap/access/fonts/american-captain.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Brother Signature";src:url(roadmap/access/fonts/brother-signature.woff2) format("woff2");font-display:swap}
+:root{--bg:#0b0b0f;--card:#141416;--line:#2e2e33;--ink:#fff;--soft:#bdb6bb;--pink:#f3a6c8;--gold:#d9b76e;--foil:linear-gradient(100deg,#a5834a,#f3e3b4 38%,#c6a66b 62%,#f0dca6)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 620px at 50% 0,#33202b 0,#0b0b0f00 72%) no-repeat,var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2{font:400 30px/1.04 "American Captain",Impact,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}[hidden]{display:none!important}
+.foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:12px 20px;border:0;border-radius:99px;background:var(--pink);color:#0b0b0f;font:800 16px/1.2 Manrope,system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;box-shadow:0 6px 30px -6px #f3a6c88c;transition:filter .2s}
+.btn:hover{filter:brightness(1.07)}.btn:disabled{opacity:.6}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main class="wrap">
+<style>
+main{max-width:480px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));display:grid;gap:14px}
+.who{text-align:center;padding:4px 0 6px}
+.who h1{font-size:clamp(36px,11.2vw,46px);line-height:1}.who p{font-size:16px;color:#ded8dc;line-height:1.4;margin:8px auto 0;max-width:34ch;text-wrap:balance}
+.star{position:relative;border:1px solid #f3a6c88c;border-radius:26px;background:linear-gradient(170deg,#2b1b24,#151217 55%);box-shadow:0 18px 60px -22px #f3a6c870;padding:22px 20px 20px;overflow:hidden}
+.star h2{font-size:clamp(34px,10.2vw,42px);line-height:1}
+.star h2 span{display:block}
+.peek{display:grid;grid-template-columns:minmax(0,1fr) 43%;gap:14px;align-items:center}
+.peek ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px;font-weight:600;line-height:1.3}
+.peek li{display:flex;gap:9px;align-items:center}.peek svg{width:20px;height:20px;color:var(--gold)}
+.phone{align-self:end;height:190px;overflow:hidden;margin-top:14px;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
+.phone img{display:block;width:100%;height:210px;object-fit:cover;object-position:50% 78%;border:4px solid #34303a;border-bottom:0;border-radius:22px 22px 0 0}
+form{display:grid;gap:10px;margin-top:4px}
+label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+input{width:100%;min-height:52px;padding:0 18px;border-radius:99px;border:1px solid #55505a;background:#0b0b0fb8;color:#fff;font:500 16px Manrope,system-ui,sans-serif}
+input::placeholder{color:#a8a1a7;opacity:1}input:focus{outline:2px solid var(--pink);outline-offset:0;border-color:#0000}
+.trap{position:absolute;left:-9999px}
+.fine{font-size:13px;color:var(--soft);text-align:center;margin-top:12px}
+#msg{text-align:center;font-size:14px;color:var(--pink)}#msg:empty{display:none}
+#back{display:grid;gap:14px;margin-top:6px}
+</style>
+<main>
+<header class="who">
+<h1 class="foil">The Profit Penthouse</h1>
+<p>A safe space for women to build a trading system that fits their busy lifestyle.</p>
+</header>
 
-  <!-- ============ HEADER ============ -->
-  <header class="hero">
-    <!-- PHOTO: to use your photo, replace the <span class="mono">PP</span> line with:
-         <img src="/assets/your-photo.jpg" alt="Shantae, founder of The Profit Penthouse" width="112" height="112"> -->
-    <div class="photo"><div class="photo-inner"><img src="/assets/shantae-profile.jpg" alt="Shantae, founder of The Profit Penthouse" width="112" height="112" fetchpriority="high"></div></div>
-    <h1>Heyyy! I'm Shantae</h1>
-    <p class="role">Forex &amp; Futures Trader  |  Founder  |  Trading Educator</p>
-    <p class="bio">After spending nearly a decade learning and navigating the financial markets, I created The Profit Penthouse to help women develop the knowledge, discipline, and confidence to become independent traders without having to figure everything out alone.</p>
-  </header>
+<section class="star" id="roadmap" aria-labelledby="rt">
+<h2 id="rt">Your free 2027 <span class="foil">Trading Roadmap</span></h2>
+<div class="peek">
+<ul>
+<li><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3 5v13.500c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500V5c-4-.5-7 0-9 1.500zM12 6.500V20"/></svg>12 short beginner lessons</li>
+<li><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>A plan built around your week</li>
+<li><svg viewBox="0 0 24 24"><path d="M6 4v16M4 8h4v7H4zM12 3v16M10 6h4v8h-4zM18 5v16M16 9h4v8h-4z"/></svg>Demo practice, no real money</li>
+</ul>
+<div class="phone"><img src="assets/roadmap-tool-B4WcamW5.webp" width="624" height="1280" alt="The Trading Roadmap open on a phone, showing 12 beginner lessons"></div>
+</div>
+<form id="join">
+<label for="first">First name</label><input id="first" name="first_name" autocomplete="given-name" placeholder="First name" maxlength="40" required>
+<label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required>
+<input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" id="go">Get My Free Roadmap</button>
+<p id="msg" role="status"></p>
+<p class="fine" style="margin-top:0">Opens right away. You'll also get occasional emails from The Profit Penthouse. Unsubscribe anytime.</p>
+</form>
+<div id="back" hidden><p><b id="hi"></b> Your lessons are right where you left them.</p><a class="btn" href="https://theprofitpenthouse.com/roadmap/access/">Open My Roadmap</a></div>
+</section>
 
-  <!-- ============ MAIN LINKS ============ -->
-  <ul class="cards">
-    <li>
-      <a class="card" id="link-roadmap" data-link-id="free_roadmap" href="https://theprofitpenthouse.com/roadmap.html">
-        <div class="card-top">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6.5v13L9 17l6 2.5 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v12.5"/></svg></span>
-          <h2>Free Trading Roadmap</h2>
-        </div>
-        <p>Not sure where to start? Discover what you need to learn, in the right order, to build a solid trading foundation without the overwhelm.</p>
-        <span class="cta">Join Roadmap Community <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-      </a>
-    </li>
-    <li>
-      <a class="card" id="link-join" data-link-id="join_community" href="https://theprofitpenthouse.com">
-        <div class="card-top">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.2 5 2.5 5 5.8"/></svg></span>
-          <h2>Join The Inner Circle</h2>
-        </div>
-        <p>A women-only forex and futures trading education and accountability community designed to help you develop your skills, strengthen your discipline, and grow alongside like-minded women.</p>
-        <span class="cta">Join Inner Circle <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-      </a>
-    </li>
-  </ul>
+<style>
+.link{display:grid;grid-template-columns:48px minmax(0,1fr) 22px;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:22px;background:var(--card);text-decoration:none;transition:border-color .2s}
+.link:hover{border-color:var(--pink)}
+.link>svg{width:20px;height:20px;color:var(--pink)}
+.ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#f3a6c81f;color:var(--pink)}.ico svg{width:24px;height:24px}
+.link h2{font-size:23px}.link p{font-size:14px;color:var(--soft);margin-top:4px;line-height:1.4}
+.link .deal{color:var(--gold);font-weight:700}
+.next{text-align:center;font-weight:600;color:var(--soft);font-size:15px;margin-top:14px}
+</style>
+<p class="next">Ready for more?</p>
+<a class="link" href="https://theprofitpenthouse.com/join">
+<span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.200"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6M16 14.200c2.800.2 5 2.500 5 5.800"/><circle cx="17" cy="9" r="2.400"/></svg></span>
+<div><h2>Join the Inner Circle</h2><p>Our paid membership for women, with lessons, trading tools, live teaching and accountability.</p><p class="deal" id="deal" hidden>$67/month, locked in while you're a member. Goes up to $97 on February 7.</p></div>
+<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="link" href="https://youtube.com/playlist?list=PLEnKG8lRvnT4" target="_blank" rel="noopener">
+<span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.500 9.200l4.200 2.800-4.200 2.800z"/></svg></span>
+<div><h2>Watch free lessons</h2><p>Our step-by-step beginner videos on YouTube.</p></div>
+<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 
-  <!-- ============ FAQ (all collapsed by default) ============ -->
-  <h2 class="section-title">Frequently Asked Questions</h2>
-  <p class="section-sub">Everything you need to know before you join.</p>
-  <section class="faq" aria-label="Frequently asked questions">
-
-    <details><summary>What is The Profit Penthouse?<span class="pm" aria-hidden="true"></span></summary>
-      <div class="ans"><p>The Profit Penthouse is a women-only trading education and accountability community designed to help women become confident, disciplined, and independent traders. Members gain access to structured education, practical trading routines, and a supportive community of like-minded women committed to mastering the financial markets together.</p></div></details>
-
-    <details><summary>Do you teach men?<span class="pm" aria-hidden="true"></span></summary>
-      <div class="ans"><p>The Profit Penthouse was intentionally created as a dedicated space for women. However, for men looking for trading education and community, I highly recommend CC Trend Pro, a valuable trading community led by another seasoned trader.</p>
-        <p><a class="inline" data-link-id="faq_cc_trend_pro" href="https://cctrendpro.com/ref/theprofitpenthouse" target="_blank" rel="noopener sponsored">Explore CC Trend Pro &rarr;</a></p>
-        <p><a class="inline" data-link-id="faq_free_education" href="https://youtube.com/playlist?list=PLEnKG8lRvnT4&amp;si=kISBC-LisIyg33ED" target="_blank" rel="noopener">Watch the free education lessons &rarr;</a></p></div></details>
-
-    <details><summary>Do I need trading experience to join?<span class="pm" aria-hidden="true"></span></summary>
-      <div class="ans"><p>Absolutely not. The Profit Penthouse is designed for both complete beginners and experienced traders who are struggling with consistency, discipline, or understanding price action. Our structured learning paths allow you to develop your skills at your own pace.</p></div></details>
-
-    <details><summary>What markets do you teach?<span class="pm" aria-hidden="true"></span></summary>
-      <div class="ans"><p>I focus on both forex and futures trading, with an emphasis on price action, market structure, supply and demand, risk management, trading psychology, and developing a repeatable trading process.</p></div></details>
-
-    <details><summary>Can I learn while working a full-time job?<span class="pm" aria-hidden="true"></span></summary>
-      <div class="ans"><p>Absolutely. The Profit Penthouse is designed with real life in mind. You can work through the educational content at your own pace while balancing your career, family, and other responsibilities.</p></div></details>
-
-    <details><summary>Do you provide trading signals?<span class="pm" aria-hidden="true"></span></summary>
-      <div class="ans"><p>No. The Profit Penthouse focuses on education, skill development, and accountability rather than trading signals or copy trading. The goal is to teach you how to analyze the markets and make your own informed trading decisions.</p></div></details>
-
-    <details><summary>How much does it cost to join?<span class="pm" aria-hidden="true"></span></summary>
-      <div class="ans"><p>The Inner Circle is $67 per month. That includes self-paced lessons, live education, trading tools and our women-only community. Not ready yet? Start with the free Trading Roadmap.</p>
-        <p><a class="inline" data-link-id="faq_membership" href="https://theprofitpenthouse.com/join">Explore membership options &rarr;</a></p></div></details>
-
-  </section>
-
-  <!-- ============ FOOTER ============ -->
-  <footer>
-    <ul class="social">
-      <li><a data-link-id="social_instagram" href="https://instagram.com/theprofitpenthouse" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".7" fill="currentColor"/></svg></a></li>
-      <li><a data-link-id="social_youtube" href="https://youtube.com/playlist?list=PLEnKG8lRvnT4&amp;si=kISBC-LisIyg33ED" target="_blank" rel="noopener" aria-label="YouTube">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.5 9.2l4.2 2.8-4.2 2.8z"/></svg></a></li>
-    </ul>
-    <p class="signature">Peace &amp; Profits.</p>
-    <p class="copy">&copy; The Profit Penthouse. All rights reserved.</p>
-    <p class="disclaimer">The Profit Penthouse provides educational content only. Nothing on this website constitutes financial or investment advice. Trading forex and futures involves substantial risk, and profitability is not guaranteed.</p>
-  </footer>
+<style>
+.me{position:relative;margin:16px -16px 0;padding:0 16px;text-align:center}
+.me img{display:block;width:100%;height:auto;mix-blend-mode:lighten;-webkit-mask:linear-gradient(#000 52%,#0000 90%);mask:linear-gradient(#000 52%,#0000 90%)}
+.me div{position:relative;margin-top:-92px;display:grid;gap:12px}
+.me h2{font-size:38px}.me p{color:#ded8dc;max-width:40ch;margin:auto}
+.sig{font:400 44px/1.15 "Brother Signature","Snell Roundhand",cursive;color:var(--pink)!important;padding:6px 0}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;font-weight:700}
+summary::-webkit-details-marker{display:none}summary svg{width:20px;height:20px;color:var(--pink);transition:transform .2s}details[open] summary svg{transform:rotate(45deg)}
+details p{color:var(--soft);padding-bottom:18px;font-size:15px}details a{color:var(--pink);font-weight:700}
+footer{font-size:13px;color:#a39ca2;text-align:center;padding-top:22px;line-height:1.55}
+footer a{display:inline-block;padding:12px;color:var(--ink);font-weight:700;font-size:15px}
+.bar{position:fixed;inset:auto 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#0b0b0f00,#0b0b0f 45%);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s;z-index:5}
+.bar.on{transform:none;visibility:visible}.bar .btn{max-width:448px;margin:auto}
+body{padding-bottom:70px}
+</style>
+<section class="me">
+<img src="assets/shantae-founder.webp" width="900" height="900" loading="lazy" alt="Shantae in a pink satin blouse and clear glasses">
+<div><h2>Hey, I'm Shantae</h2>
+<p>I taught myself to trade. It took years of tutorials and expensive mistakes, all while balancing work and real life. I built The Profit Penthouse so you have a place to start, ask questions and grow without feeling intimidated.</p>
+<p class="sig">Peace &amp; Profits</p></div>
+</section>
+<section aria-label="Common questions">
+<details><summary>Is the Roadmap really free?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes. There's no cost and no card needed. Enter your name and email, and it opens right away.</p></details>
+<details><summary>Can I learn with a full-time job?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes. You pick the days and minutes that fit your week, and your Roadmap builds the plan around them.</p></details>
+<details><summary>Do you teach men?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>My community is women-only. For men, I recommend <a href="https://cctrendpro.com/ref/theprofitpenthouse" target="_blank" rel="noopener sponsored">CC Trend Pro</a>. That's a referral link, so I may earn a commission.</p></details>
+</section>
+<footer><a href="https://theprofitpenthouse.com/">theprofitpenthouse.com</a><p>For education only, not financial advice. Trading forex and futures involves substantial risk of loss and isn't suitable for everyone. &copy; 2027 The Profit Penthouse</p></footer>
 </main>
-
+<div class="bar" id="bar"><a class="btn" href="#roadmap" id="barbtn">Get My Free Roadmap</a></div>
 <script>
-/* ============ SETTINGS ============
-   Tracking stays OFF until you paste your IDs below.
-   Meta Pixel ID example: "123456789012345"   Google Analytics example: "G-XXXXXXXXXX" */
-var SETTINGS = { META_PIXEL_ID: "", GA_MEASUREMENT_ID: "" };
+{
+const $=i=>document.getElementById(i),KEY='tpp-trading-roadmap-v2',APP='https://theprofitpenthouse.com/roadmap/access/';
+// Sign-ups only reach Kit on the real website. Anywhere else this page is a preview.
+const LIVE=/(^|\.)theprofitpenthouse\.com$/.test(location.hostname);
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}};
 
-(function () {
-  "use strict";
+// The $67 price note shows until February 7, 2027 (Central time), then hides itself.
+if(Date.now()<Date.parse('2027-02-07T00:00:00-06:00'))$('deal').hidden=false;
 
-  /* Optional tracking (inactive while IDs are blank) */
-  if (SETTINGS.GA_MEASUREMENT_ID) {
-    var g = document.createElement("script");
-    g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(SETTINGS.GA_MEASUREMENT_ID);
-    document.head.appendChild(g);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    gtag("js", new Date()); gtag("config", SETTINGS.GA_MEASUREMENT_ID);
-  }
-  if (SETTINGS.META_PIXEL_ID) {
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
-    fbq("init", SETTINGS.META_PIXEL_ID); fbq("track", "PageView");
-  }
+// She already signed up in this browser: skip the form.
+const welcome=n=>{$('join').hidden=true;$('back').hidden=false;$('hi').textContent='Welcome back, '+n+'.';$('barbtn').textContent='Open My Roadmap';$('barbtn').href=APP};
+const saved=LIVE&&load().name;if(saved)welcome(saved);
 
-  /* Carry incoming UTM parameters to internal pages (theprofitpenthouse.com) */
-  var keys = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","utm_id","fbclid","gclid"];
-  var incoming = new URLSearchParams(window.location.search), carry = [];
-  keys.forEach(function (k) { if (incoming.get(k)) carry.push([k, incoming.get(k)]); });
-  var links = document.querySelectorAll("a[href]");
-  Array.prototype.forEach.call(links, function (a) {
-    var u; try { u = new URL(a.getAttribute("href"), window.location.href); } catch (e) { return; }
-    if (u.hostname.replace(/^www\./, "") !== "theprofitpenthouse.com" || !carry.length) return;
-    carry.forEach(function (p) { if (!u.searchParams.has(p[0])) u.searchParams.set(p[0], p[1]); });
-    a.setAttribute("href", u.toString());
-  });
-
-  /* Click events for conversion tracking (only fire if a tracker is active) */
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a[data-link-id]");
-    if (!a) return;
-    var id = a.getAttribute("data-link-id");
-    try { if (window.gtag) gtag("event", "select_content", { content_type: "link", item_id: id }); } catch (x) {}
-    try { if (window.fbq) fbq("trackCustom", "LinkClick", { link_id: id }); } catch (x) {}
-  });
-})();
+$('join').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=new FormData(e.target),name=String(d.get('first_name')).trim(),b=$('go');
+  if(d.get('website')||!name)return;
+  b.disabled=true;b.textContent='Opening...';$('msg').textContent='';
+  if(!LIVE){b.disabled=false;b.textContent='Get My Free Roadmap';$('msg').textContent='Preview only, nothing was sent. On your website, the Roadmap opens here.';return}
+  try{
+    await fetch('https://app.kit.com/forms/10234984/subscriptions',{method:'POST',mode:'no-cors',body:new URLSearchParams({email_address:String(d.get('email')).trim(),'fields[first_name]':name})});
+    try{localStorage.setItem(KEY,JSON.stringify({...load(),name:name.slice(0,40)}))}catch(x){}
+    location.assign('/roadmap/access/');
+  }catch(x){b.disabled=false;b.textContent='Get My Free Roadmap';$('msg').textContent="That didn't go through. Check your connection and try again."}
+});
+addEventListener('pageshow',e=>{if(e.persisted){$('go').disabled=false;$('go').textContent='Get My Free Roadmap'}});
+new IntersectionObserver(([x])=>$('bar').classList.toggle('on',!x.isIntersecting&&x.boundingClientRect.top<0)).observe($('roadmap'));
+}
 </script>
 </body>
 </html>
