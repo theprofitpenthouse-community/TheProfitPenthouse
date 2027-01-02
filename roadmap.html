@@ -51,7 +51,7 @@ main>section{display:grid;gap:16px}
 @media(max-width:760px){
 nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:0}
 nav a{flex:1 1 auto;flex-direction:column;justify-content:center;gap:2px;font-size:13px;padding:4px 0}nav a[aria-current]{background:none}nav svg{display:block}nav a{white-space:nowrap;justify-content:flex-start;text-align:center;line-height:1.2}
-@media(max-width:430px){nav a{font-size:11.5px;letter-spacing:-.01em}}@media(max-width:350px){nav a{font-size:10px}}
+@media(max-width:430px){nav a{font-size:10.5px;letter-spacing:-.01em}}@media(max-width:375px){nav a{font-size:10px}}@media(max-width:350px){nav a{font-size:9px}}
 main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}}
 </style>
 <header class="top"><div class="bar">
@@ -63,6 +63,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}}
 <a href="#plan" data-t="week"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>My Trading <br>Plan</span></a>
 <a href="#community" data-t="community"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 14.2c2.8.2 5 2.5 5 5.8"/><circle cx="17" cy="9" r="2.4"/></svg><span>Roadmap <br>Community</span></a>
 <a href="#circle" data-t="circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Inner <br>Circle</span></a>
+<a href="#signals" data-t="signals"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><span>Just <br>Signals</span></a>
 <a href="#resources" data-t="resources"><svg viewBox="0 0 24 24"><path d="M7 4h10l4 5-9 11L3 9zM3 9h18"/></svg><span>Beginner <br>Resources</span></a>
 </nav></div></header>
 <main>
@@ -117,7 +118,6 @@ dl .cap{font-size:28px;color:var(--pink);grid-row:span 2}dt{font-weight:700}dd{m
 <section id="v-path" hidden>
   <div class="stack"><h1>Beginner lessons</h1><p class="soft" style="max-width:62ch">Each lesson has two parts: learn it, then practice it on a chart. Everything here is practiced on a demo account, with no real money.</p></div>
   <a class="card zcard" href="#zero"><span><b>Never traded before? Start here</b><span class="sm soft">Trading from zero: what trading is, how to read a chart, and how to protect your money. 10 minutes.</span></span><span aria-hidden="true">→</span></a>
-  <a class="card zcard" href="#signals" style="border-color:var(--line)"><span><b>"I really don't have time to learn. I'd rather just get signals."</b><span class="sm soft">If that's you, here's another option. 2 minutes.</span></span><span aria-hidden="true">→</span></a>
   <div class="card pathchart"><div class="row" style="justify-content:space-between"><b class="sm">Your path: 12 lessons, one candle each</b><span class="sm soft" id="count"></span></div><div id="pathsvg"></div></div>
   <div id="nextbox"></div>
   <div class="stages" id="stages"></div>
@@ -143,7 +143,6 @@ dl .cap{font-size:28px;color:var(--pink);grid-row:span 2}dt{font-weight:700}dd{m
 <section id="v-lesson" hidden></section>
 <section id="v-zero" hidden></section>
 <section id="v-signals" hidden>
-  <a href="#path" class="sm" style="min-height:44px;display:flex;align-items:center">All lessons</a>
   <div class="stack"><h1>"I really don't have time to learn. I'd rather just get signals."</h1><p style="max-width:62ch">That's okay. Learning to read charts takes time, and not everyone wants to do it. I teach and I don't send signals, so I'll point you to a separate service that does: <b>CC Trend Pro</b>.</p></div>
   <div class="two">
     <div class="card"><h2 style="margin-bottom:6px">What CC Trend Pro offers</h2>
@@ -454,7 +453,7 @@ function route(){let h=!locked()&&location.hash.slice(1)||'home',m=h.match(/^les
  ({home,path,lesson,zero,sessions:sessionsView,week,app:appView,complete}[v]||(()=>{}))();
  for(const s of ['home','path','lesson','zero','signals','sessions','week','mindset','community','circle','resources','app','complete'])$('#v-'+s).hidden=s!=v;
  const mv=$('#mindvid');if(v=='mindset'){if(!mv.src)mv.src=mv.dataset.src}else mv.removeAttribute('src');  // load only on this tab, stop when you leave
- document.querySelectorAll('nav a').forEach(a=>a.dataset.t==({lesson:'path',zero:'path',signals:'path',sessions:'week',app:'resources',complete:'home'}[v]||v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelectorAll('nav a').forEach(a=>a.dataset.t==({lesson:'path',zero:'path',sessions:'week',app:'resources',complete:'home'}[v]||v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(h=='glossary')$('#glossary').scrollIntoView();else if(h=='rules')$('#tp').scrollIntoView();else scrollTo(0,0);if(v=='week')fresh=false;$('#v-'+v).classList.remove('in');void $('#v-'+v).offsetWidth;$('#v-'+v).classList.add('in')}
 document.querySelectorAll('a[href="#home"][data-t],a.brand').forEach(a=>a.addEventListener('click',()=>{step=0;if(location.hash=='#home'||!location.hash)home()}));
 addEventListener('hashchange',route);route();
